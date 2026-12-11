@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Boussole des freins à l'emploi</title>
-<meta name="theme-color" content="#251635">
+<meta name="theme-color" content="#0C1E30">
 <meta name="description" content="Boussole des freins à l’emploi : repérer les difficultés et découvrir les solutions d’accompagnement en Haute-Vienne.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -304,186 +304,186 @@ a{color:var(--accent)}
 .ft-directory{align-self:start}.ft-agency-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.ft-agency-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;padding:17px 38px 17px 16px;border:1px solid #d8e2e4;border-radius:15px;background:linear-gradient(135deg,#fff,#f2f7f6);color:#0b2b3d;cursor:pointer;min-height:112px;box-shadow:0 3px 12px #0b2b3d0b;transition:transform .18s,box-shadow .18s,border-color .18s}.ft-agency-card:hover{transform:translateY(-2px);border-color:#00a99d;box-shadow:0 7px 18px #0b2b3d16}.ft-agency-pin{font-size:20px;color:#e85b3b}.ft-agency-name{font-weight:750;line-height:1.3}.ft-agency-meta,.muted,.ft-save-note{font-size:.83rem;color:#60737a;line-height:1.4}.ft-agency-arrow{position:absolute;right:15px;top:42%;font-size:25px;color:#00a99d}.ft-agency-editor{margin-top:20px;padding:18px;border:1px solid #b7d9d4;border-radius:15px;background:#f8fbfa}.ft-agency-editor h3{margin:0 0 14px;color:#0b2b3d}.ft-agency-details{margin:0}.ft-agency-details>div{padding:10px 0;border-bottom:1px solid #e1e9ea}.ft-agency-details dt{font-size:.82rem;font-weight:750;color:#60737a;margin-bottom:4px}.ft-agency-details dd{margin:0;line-height:1.5;color:#183640}.ft-agency-details a{color:#08776b;font-weight:700}.primary-btn,.secondary-btn{display:inline-block;border:0;border-radius:9px;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}.primary-btn{background:#0b6f69;color:#fff}.secondary-btn{background:#e6eeee;color:#0b2b3d}@media(max-width:760px){.ft-agency-grid{grid-template-columns:1fr}}
 
 
-/* ---------- édition saisonnière : Halloween mignon, boussole préservée ---------- */
-body.halloween-theme{
-  --brume:#F4EDF8; --papier:#FBF7FD; --surface:#FFFCFF;
-  --marine:#34204D; --marine-2:#56356D; --ink:#291D35; --muted:#66556F; --line:#DED0E8;
-  --accent:#75449A; --laiton:#E88A2E; --laiton-clair:#FFD18A; --nord:#F07836;
-  --warn-bg:#FFF0DA; --warn-ink:#6C3D13;
-  --shadow:0 2px 0 rgba(52,32,77,.04),0 10px 28px rgba(52,32,77,.10);
-  background:linear-gradient(180deg,#F7F0FA 0%,#F4EDF8 48%,#FFF8F0 100%);
+/* ---------- édition saisonnière : Noël, boussole préservée ---------- */
+body.noel-theme{
+  --brume:#EDF4F6; --papier:#F7FAFB; --surface:#FFFFFF;
+  --marine:#14324A; --marine-2:#1D4F5E; --ink:#132836; --muted:#536772; --line:#D2E0E5;
+  --accent:#1D6B50; --laiton:#C9A13B; --laiton-clair:#F2D78E; --nord:#C8302A;
+  --warn-bg:#FDF1DF; --warn-ink:#6A4512;
+  --shadow:0 2px 0 rgba(20,50,74,.04),0 10px 28px rgba(20,50,74,.10);
+  background:linear-gradient(180deg,#EAF2F5 0%,#F1F6F8 48%,#FBF5EE 100%);
 }
-body.halloween-theme::before{
-  opacity:.28;
-  filter:hue-rotate(235deg) saturate(.8);
-}
-body.halloween-theme .app-topbar{
-  background:linear-gradient(115deg,#251635 0%,#422555 68%,#5C356C 100%);
-  border-bottom:3px solid #F29A45;
+body.noel-theme::before{opacity:.5}
+body.noel-theme .app-topbar{
+  background:linear-gradient(115deg,#0C1E30 0%,#14324A 62%,#1B4A56 100%);
+  border-bottom:3px solid #C8302A;
   position:relative; overflow:hidden;
 }
-body.halloween-theme .app-topbar::after{
-  content:"✦  🦇  ✦";
-  margin-left:auto; padding-left:8px; color:#FFD18A;
+body.noel-theme .app-topbar::after{
+  content:"✦  🎄  ✦";
+  margin-left:auto; padding-left:8px; color:#F2D78E;
   font-size:clamp(16px,2.2vw,23px); letter-spacing:.12em;
   white-space:nowrap; opacity:.95;
 }
-body.halloween-theme .btn.primary,
-body.halloween-theme .mobile-tab[aria-selected="true"]{
-  background:#56356D; border-color:#56356D;
+body.noel-theme .btn.primary,
+body.noel-theme .mobile-tab[aria-selected="true"]{
+  background:#1D5E4A; border-color:#1D5E4A;
 }
-body.halloween-theme .events-panel{
-  background:linear-gradient(145deg,#FFFCFF,#F4EAF9 65%,#FFF1DE);
-  border-color:#D9C3E6; box-shadow:0 8px 24px #34204d12;
+body.noel-theme .events-panel{
+  background:linear-gradient(145deg,#FFFFFF,#EDF5F6 65%,#FCEEE6);
+  border-color:#CFE0E5; box-shadow:0 8px 24px #14324a12;
 }
-body.halloween-theme .events-heading>span{filter:saturate(.9)}
-body.halloween-theme .event-card{
-  background:#FFFEFF; border-color:#E2D2EC; box-shadow:0 3px 10px #34204d0a;
+body.noel-theme .event-card{
+  background:#FFFFFF; border-color:#D8E5E9; box-shadow:0 3px 10px #14324a0a;
 }
-body.halloween-theme .event-date{
-  background:linear-gradient(160deg,#56356D,#34204D);
-  box-shadow:inset 0 -3px 0 #F29A45;
+body.noel-theme .event-date{
+  background:linear-gradient(160deg,#1D4F5E,#14324A);
+  box-shadow:inset 0 -3px 0 #C8302A;
 }
-body.halloween-theme .event-info a,
-body.halloween-theme .events-all{color:#653985}
-body.halloween-theme .app-topbar .btn{
-  border-color:#FFD18A;
+body.noel-theme .event-info a,
+body.noel-theme .events-all{color:#1D5E4A}
+body.noel-theme .app-topbar .btn{
+  border-color:#F2D78E;
 }
-body.halloween-theme #brand-splash{
+body.noel-theme #brand-splash{
   background:
-    radial-gradient(circle at 50% 35%,#56356D 0%,#34204D 52%,#1D1428 100%);
+    radial-gradient(circle at 50% 35%,#1D4F5E 0%,#14324A 52%,#0A1826 100%);
 }
-body.halloween-theme #brand-splash::after{
-  content:"✦  🦇  👻  🎃  🦇  ✦";
+body.noel-theme #brand-splash::after{
+  content:"✦  ❄️  🎄  🎁  ❄️  ✦";
   position:absolute; top:calc(env(safe-area-inset-top,0px) + 22px);
   left:0; right:0; text-align:center; font-size:clamp(20px,4vw,30px);
   letter-spacing:.18em; opacity:.95; pointer-events:none;
-  animation:spooky-float 3s ease-in-out infinite;
+  animation:xm-float 3s ease-in-out infinite;
 }
-body.halloween-theme #brand-splash .sc-ring{stroke:#F29A45}
-body.halloween-theme #brand-splash .sc-ticks,
-body.halloween-theme #brand-splash .sc-cardinal{stroke:#FFD18A;fill:#FFD18A}
-body.halloween-theme #brand-splash .sc-n{fill:#F07836}
-body.halloween-theme #brand-splash .sc-s{fill:#F0E5F8}
-body.halloween-theme #brand-splash .sc-pin{fill:#FFD18A;stroke:#34204D}
-body.halloween-theme #brand-splash .splash-line{
-  background:linear-gradient(90deg,transparent,#F29A45,#FFD18A,transparent)
+body.noel-theme #brand-splash .sc-ring{stroke:#D9B04A}
+body.noel-theme #brand-splash .sc-ticks,
+body.noel-theme #brand-splash .sc-cardinal{stroke:#F2D78E;fill:#F2D78E}
+body.noel-theme #brand-splash .sc-n{fill:#E0392D}
+body.noel-theme #brand-splash .sc-s{fill:#EAF3F6}
+body.noel-theme #brand-splash .sc-pin{fill:#F2D78E;stroke:#14324A}
+body.noel-theme #brand-splash .splash-line{
+  background:linear-gradient(90deg,transparent,#C8302A,#F2D78E,transparent)
 }
-body.halloween-theme #brand-splash .splash-bar{
-  background:linear-gradient(90deg,#F07836,#FFD18A,#9B70BC)
+body.noel-theme #brand-splash .splash-bar{
+  background:linear-gradient(90deg,#C8302A,#F2D78E,#3E9C74)
 }
-@keyframes spooky-float{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
-@media(prefers-reduced-motion:reduce){body.halloween-theme #brand-splash::after{animation:none}}
+@keyframes xm-float{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){body.noel-theme #brand-splash::after{animation:none}}
 
 
-/* ---------- ciel d'orage : nuages sombres animés et éclairs (haut de page) ---------- */
-body.halloween-theme .app-topbar{isolation:isolate;padding-top:calc(env(safe-area-inset-top,0px) + 44px)}
-body.halloween-theme .app-topbar::after{position:relative;z-index:1}
-body:not(.halloween-theme) .storm{display:none}
-.storm{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
-  background:linear-gradient(180deg,#0B0612 0%,rgba(11,6,18,.55) 38%,transparent 78%)}
-.storm-layer{position:absolute;top:0;left:0;height:90px;width:4400px;background-repeat:repeat-x;background-position:0 0;will-change:transform}
-.storm-layer.l1{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 90' width='700' height='90'%3E%3Cg fill='%234A3166'%3E%3Ccircle cx='-693' cy='38' r='33'/%3E%3Ccircle cx='-647' cy='37' r='34'/%3E%3Ccircle cx='-588' cy='32' r='37'/%3E%3Ccircle cx='-526' cy='41' r='26'/%3E%3Ccircle cx='-483' cy='23' r='44'/%3E%3Ccircle cx='-422' cy='49' r='27'/%3E%3Ccircle cx='-386' cy='46' r='28'/%3E%3Ccircle cx='-320' cy='35' r='33'/%3E%3Ccircle cx='-256' cy='36' r='34'/%3E%3Ccircle cx='-198' cy='22' r='44'/%3E%3Ccircle cx='-140' cy='45' r='30'/%3E%3Ccircle cx='-87' cy='36' r='39'/%3E%3Ccircle cx='-45' cy='26' r='43'/%3E%3Ccircle cx='7' cy='38' r='33'/%3E%3Ccircle cx='53' cy='37' r='34'/%3E%3Ccircle cx='112' cy='32' r='37'/%3E%3Ccircle cx='174' cy='41' r='26'/%3E%3Ccircle cx='217' cy='23' r='44'/%3E%3Ccircle cx='278' cy='49' r='27'/%3E%3Ccircle cx='314' cy='46' r='28'/%3E%3Ccircle cx='380' cy='35' r='33'/%3E%3Ccircle cx='444' cy='36' r='34'/%3E%3Ccircle cx='502' cy='22' r='44'/%3E%3Ccircle cx='560' cy='45' r='30'/%3E%3Ccircle cx='613' cy='36' r='39'/%3E%3Ccircle cx='655' cy='26' r='43'/%3E%3Ccircle cx='707' cy='38' r='33'/%3E%3Ccircle cx='753' cy='37' r='34'/%3E%3Ccircle cx='812' cy='32' r='37'/%3E%3Ccircle cx='874' cy='41' r='26'/%3E%3Ccircle cx='917' cy='23' r='44'/%3E%3Ccircle cx='978' cy='49' r='27'/%3E%3Ccircle cx='1014' cy='46' r='28'/%3E%3Ccircle cx='1080' cy='35' r='33'/%3E%3Ccircle cx='1144' cy='36' r='34'/%3E%3Ccircle cx='1202' cy='22' r='44'/%3E%3Ccircle cx='1260' cy='45' r='30'/%3E%3Ccircle cx='1313' cy='36' r='39'/%3E%3Ccircle cx='1355' cy='26' r='43'/%3E%3Crect x='-10' y='-5' width='720' height='35'/%3E%3C/g%3E%3C/svg%3E");background-size:700px 90px;opacity:.8;animation:storm-drift-1 130s linear infinite}
-.storm-layer.l2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 90' width='560' height='90'%3E%3Cg fill='%232A1842'%3E%3Ccircle cx='-554' cy='16' r='39'/%3E%3Ccircle cx='-522' cy='29' r='33'/%3E%3Ccircle cx='-489' cy='33' r='25'/%3E%3Ccircle cx='-433' cy='39' r='22'/%3E%3Ccircle cx='-391' cy='26' r='31'/%3E%3Ccircle cx='-350' cy='24' r='36'/%3E%3Ccircle cx='-296' cy='25' r='39'/%3E%3Ccircle cx='-257' cy='26' r='32'/%3E%3Ccircle cx='-216' cy='26' r='31'/%3E%3Ccircle cx='-174' cy='31' r='34'/%3E%3Ccircle cx='-131' cy='29' r='37'/%3E%3Ccircle cx='-86' cy='37' r='23'/%3E%3Ccircle cx='-32' cy='32' r='28'/%3E%3Ccircle cx='6' cy='16' r='39'/%3E%3Ccircle cx='38' cy='29' r='33'/%3E%3Ccircle cx='71' cy='33' r='25'/%3E%3Ccircle cx='127' cy='39' r='22'/%3E%3Ccircle cx='169' cy='26' r='31'/%3E%3Ccircle cx='210' cy='24' r='36'/%3E%3Ccircle cx='264' cy='25' r='39'/%3E%3Ccircle cx='303' cy='26' r='32'/%3E%3Ccircle cx='344' cy='26' r='31'/%3E%3Ccircle cx='386' cy='31' r='34'/%3E%3Ccircle cx='429' cy='29' r='37'/%3E%3Ccircle cx='474' cy='37' r='23'/%3E%3Ccircle cx='528' cy='32' r='28'/%3E%3Ccircle cx='566' cy='16' r='39'/%3E%3Ccircle cx='598' cy='29' r='33'/%3E%3Ccircle cx='631' cy='33' r='25'/%3E%3Ccircle cx='687' cy='39' r='22'/%3E%3Ccircle cx='729' cy='26' r='31'/%3E%3Ccircle cx='770' cy='24' r='36'/%3E%3Ccircle cx='824' cy='25' r='39'/%3E%3Ccircle cx='863' cy='26' r='32'/%3E%3Ccircle cx='904' cy='26' r='31'/%3E%3Ccircle cx='946' cy='31' r='34'/%3E%3Ccircle cx='989' cy='29' r='37'/%3E%3Ccircle cx='1034' cy='37' r='23'/%3E%3Ccircle cx='1088' cy='32' r='28'/%3E%3Crect x='-10' y='-5' width='580' height='29'/%3E%3C/g%3E%3C/svg%3E");background-size:560px 90px;opacity:.92;animation:storm-drift-2 85s linear infinite}
-.storm-layer.l3{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 90' width='480' height='90'%3E%3Cg fill='%23130A20'%3E%3Ccircle cx='-478' cy='22' r='28'/%3E%3Ccircle cx='-431' cy='16' r='30'/%3E%3Ccircle cx='-394' cy='23' r='25'/%3E%3Ccircle cx='-352' cy='23' r='22'/%3E%3Ccircle cx='-312' cy='8' r='31'/%3E%3Ccircle cx='-290' cy='25' r='19'/%3E%3Ccircle cx='-242' cy='15' r='30'/%3E%3Ccircle cx='-208' cy='24' r='18'/%3E%3Ccircle cx='-160' cy='23' r='18'/%3E%3Ccircle cx='-139' cy='23' r='26'/%3E%3Ccircle cx='-99' cy='13' r='30'/%3E%3Ccircle cx='-73' cy='15' r='28'/%3E%3Ccircle cx='-21' cy='20' r='27'/%3E%3Ccircle cx='2' cy='22' r='28'/%3E%3Ccircle cx='49' cy='16' r='30'/%3E%3Ccircle cx='86' cy='23' r='25'/%3E%3Ccircle cx='128' cy='23' r='22'/%3E%3Ccircle cx='168' cy='8' r='31'/%3E%3Ccircle cx='190' cy='25' r='19'/%3E%3Ccircle cx='238' cy='15' r='30'/%3E%3Ccircle cx='272' cy='24' r='18'/%3E%3Ccircle cx='320' cy='23' r='18'/%3E%3Ccircle cx='341' cy='23' r='26'/%3E%3Ccircle cx='381' cy='13' r='30'/%3E%3Ccircle cx='407' cy='15' r='28'/%3E%3Ccircle cx='459' cy='20' r='27'/%3E%3Ccircle cx='482' cy='22' r='28'/%3E%3Ccircle cx='529' cy='16' r='30'/%3E%3Ccircle cx='566' cy='23' r='25'/%3E%3Ccircle cx='608' cy='23' r='22'/%3E%3Ccircle cx='648' cy='8' r='31'/%3E%3Ccircle cx='670' cy='25' r='19'/%3E%3Ccircle cx='718' cy='15' r='30'/%3E%3Ccircle cx='752' cy='24' r='18'/%3E%3Ccircle cx='800' cy='23' r='18'/%3E%3Ccircle cx='821' cy='23' r='26'/%3E%3Ccircle cx='861' cy='13' r='30'/%3E%3Ccircle cx='887' cy='15' r='28'/%3E%3Ccircle cx='939' cy='20' r='27'/%3E%3Crect x='-10' y='-5' width='500' height='21'/%3E%3C/g%3E%3C/svg%3E");background-size:480px 90px;animation:storm-drift-3 55s linear infinite}
-@keyframes storm-drift-1{to{transform:translate3d(-700px,0,0)}}
-@keyframes storm-drift-2{to{transform:translate3d(-560px,0,0)}}
-@keyframes storm-drift-3{to{transform:translate3d(-480px,0,0)}}
-/* éclairs : double éclat très bref, à intervalles irréguliers (jamais plus de 2 éclats par seconde) */
-.storm-flash,.storm-bolt{position:absolute;opacity:0;animation:storm-strike 13s linear infinite}
-.storm-flash{top:0;bottom:0;width:70%;
-  background:radial-gradient(ellipse at 50% 0%,rgba(236,226,255,.62) 0%,rgba(176,150,240,.26) 38%,transparent 72%)}
-.storm-bolt{top:20px;height:calc(100% - 20px);width:34px;max-height:92px;
-  filter:drop-shadow(0 0 4px #E7DBFF) drop-shadow(0 0 10px rgba(176,150,240,.9))}
-.storm-bolt svg{display:block;width:100%;height:100%}
-.storm-bolt path{fill:none;stroke:#FFFCF2;stroke-width:2.4;stroke-linejoin:miter;stroke-linecap:round}
-.storm-flash.a{left:-10%;animation-duration:13s;animation-delay:3s}
-.storm-bolt.a{left:26%;animation-duration:13s;animation-delay:3s}
-.storm-flash.b{right:-10%;animation-duration:19s;animation-delay:9s}
-.storm-bolt.b{left:68%;animation-duration:19s;animation-delay:9s}
-.storm-flash.c{left:15%;width:60%;animation-duration:29s;animation-delay:17s}
-.storm-bolt.c{left:46%;animation-duration:29s;animation-delay:17s}
-@keyframes storm-strike{0%,86%{opacity:0}87%{opacity:1}88.5%{opacity:.2}90%{opacity:.85}92.5%{opacity:0}100%{opacity:0}}
+/* ---------- ciel de Noël : étoiles qui scintillent, nuages de neige, guirlande lumineuse, étoiles filantes ---------- */
+body.noel-theme .app-topbar{isolation:isolate;padding-top:calc(env(safe-area-inset-top,0px) + 44px);padding-bottom:19px}
+body.noel-theme .app-topbar::after{position:relative;z-index:1}
+body:not(.noel-theme) .xm-sky{display:none}
+.xm-sky{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:linear-gradient(180deg,#050D19 0%,rgba(5,13,25,.6) 36%,transparent 80%)}
+.xm-stars{position:absolute;left:0;right:0;top:0;height:120px;background-repeat:repeat;animation:xm-twinkle 3.4s ease-in-out infinite alternate}
+.xm-stars.s1{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='120'%3E%3Cg fill='%23FFFFFF'%3E%3Ccircle cx='14' cy='18' r='1.1'/%3E%3Ccircle cx='62' cy='44' r='.8'/%3E%3Ccircle cx='101' cy='12' r='1.3'/%3E%3Ccircle cx='146' cy='58' r='.9'/%3E%3Ccircle cx='188' cy='26' r='1.1'/%3E%3Ccircle cx='38' cy='78' r='.8'/%3E%3Ccircle cx='121' cy='92' r='1'/%3E%3Ccircle cx='211' cy='84' r='.8'/%3E%3C/g%3E%3C/svg%3E")}
+.xm-stars.s2{animation-duration:4.8s;animation-delay:-2.2s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='120'%3E%3Cg fill='%23FFF1C2'%3E%3Ccircle cx='34' cy='30' r='1.2'/%3E%3Ccircle cx='86' cy='8' r='.9'/%3E%3Ccircle cx='130' cy='40' r='1.4'/%3E%3Ccircle cx='70' cy='66' r='1'/%3E%3Ccircle cx='156' cy='96' r='.9'/%3E%3Ccircle cx='12' cy='104' r='1.1'/%3E%3C/g%3E%3Cpath fill='%23FFE7A0' d='M112 70 L113.2 74.8 L118 76 L113.2 77.2 L112 82 L110.8 77.2 L106 76 L110.8 74.8 Z'/%3E%3C/svg%3E")}
+@keyframes xm-twinkle{from{opacity:.3}to{opacity:1}}
+.xm-cloud{position:absolute;top:0;left:0;height:90px;width:4400px;background-repeat:repeat-x;background-position:0 0;will-change:transform}
+.xm-cloud.l1{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 90' width='700' height='90'%3E%3Cg fill='%232E5670'%3E%3Ccircle cx='-693' cy='38' r='33'/%3E%3Ccircle cx='-647' cy='37' r='34'/%3E%3Ccircle cx='-588' cy='32' r='37'/%3E%3Ccircle cx='-526' cy='41' r='26'/%3E%3Ccircle cx='-483' cy='23' r='44'/%3E%3Ccircle cx='-422' cy='49' r='27'/%3E%3Ccircle cx='-386' cy='46' r='28'/%3E%3Ccircle cx='-320' cy='35' r='33'/%3E%3Ccircle cx='-256' cy='36' r='34'/%3E%3Ccircle cx='-198' cy='22' r='44'/%3E%3Ccircle cx='-140' cy='45' r='30'/%3E%3Ccircle cx='-87' cy='36' r='39'/%3E%3Ccircle cx='-45' cy='26' r='43'/%3E%3Ccircle cx='7' cy='38' r='33'/%3E%3Ccircle cx='53' cy='37' r='34'/%3E%3Ccircle cx='112' cy='32' r='37'/%3E%3Ccircle cx='174' cy='41' r='26'/%3E%3Ccircle cx='217' cy='23' r='44'/%3E%3Ccircle cx='278' cy='49' r='27'/%3E%3Ccircle cx='314' cy='46' r='28'/%3E%3Ccircle cx='380' cy='35' r='33'/%3E%3Ccircle cx='444' cy='36' r='34'/%3E%3Ccircle cx='502' cy='22' r='44'/%3E%3Ccircle cx='560' cy='45' r='30'/%3E%3Ccircle cx='613' cy='36' r='39'/%3E%3Ccircle cx='655' cy='26' r='43'/%3E%3Ccircle cx='707' cy='38' r='33'/%3E%3Ccircle cx='753' cy='37' r='34'/%3E%3Ccircle cx='812' cy='32' r='37'/%3E%3Ccircle cx='874' cy='41' r='26'/%3E%3Ccircle cx='917' cy='23' r='44'/%3E%3Ccircle cx='978' cy='49' r='27'/%3E%3Ccircle cx='1014' cy='46' r='28'/%3E%3Ccircle cx='1080' cy='35' r='33'/%3E%3Ccircle cx='1144' cy='36' r='34'/%3E%3Ccircle cx='1202' cy='22' r='44'/%3E%3Ccircle cx='1260' cy='45' r='30'/%3E%3Ccircle cx='1313' cy='36' r='39'/%3E%3Ccircle cx='1355' cy='26' r='43'/%3E%3Crect x='-10' y='-5' width='720' height='35'/%3E%3C/g%3E%3C/svg%3E");background-size:700px 90px;opacity:.28;animation:xm-drift-1 160s linear infinite}
+@keyframes xm-drift-1{to{transform:translate3d(-700px,0,0)}}
+.xm-cloud.l2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 90' width='560' height='90'%3E%3Cg fill='%2322465E'%3E%3Ccircle cx='-554' cy='16' r='39'/%3E%3Ccircle cx='-522' cy='29' r='33'/%3E%3Ccircle cx='-489' cy='33' r='25'/%3E%3Ccircle cx='-433' cy='39' r='22'/%3E%3Ccircle cx='-391' cy='26' r='31'/%3E%3Ccircle cx='-350' cy='24' r='36'/%3E%3Ccircle cx='-296' cy='25' r='39'/%3E%3Ccircle cx='-257' cy='26' r='32'/%3E%3Ccircle cx='-216' cy='26' r='31'/%3E%3Ccircle cx='-174' cy='31' r='34'/%3E%3Ccircle cx='-131' cy='29' r='37'/%3E%3Ccircle cx='-86' cy='37' r='23'/%3E%3Ccircle cx='-32' cy='32' r='28'/%3E%3Ccircle cx='6' cy='16' r='39'/%3E%3Ccircle cx='38' cy='29' r='33'/%3E%3Ccircle cx='71' cy='33' r='25'/%3E%3Ccircle cx='127' cy='39' r='22'/%3E%3Ccircle cx='169' cy='26' r='31'/%3E%3Ccircle cx='210' cy='24' r='36'/%3E%3Ccircle cx='264' cy='25' r='39'/%3E%3Ccircle cx='303' cy='26' r='32'/%3E%3Ccircle cx='344' cy='26' r='31'/%3E%3Ccircle cx='386' cy='31' r='34'/%3E%3Ccircle cx='429' cy='29' r='37'/%3E%3Ccircle cx='474' cy='37' r='23'/%3E%3Ccircle cx='528' cy='32' r='28'/%3E%3Ccircle cx='566' cy='16' r='39'/%3E%3Ccircle cx='598' cy='29' r='33'/%3E%3Ccircle cx='631' cy='33' r='25'/%3E%3Ccircle cx='687' cy='39' r='22'/%3E%3Ccircle cx='729' cy='26' r='31'/%3E%3Ccircle cx='770' cy='24' r='36'/%3E%3Ccircle cx='824' cy='25' r='39'/%3E%3Ccircle cx='863' cy='26' r='32'/%3E%3Ccircle cx='904' cy='26' r='31'/%3E%3Ccircle cx='946' cy='31' r='34'/%3E%3Ccircle cx='989' cy='29' r='37'/%3E%3Ccircle cx='1034' cy='37' r='23'/%3E%3Ccircle cx='1088' cy='32' r='28'/%3E%3Crect x='-10' y='-5' width='580' height='29'/%3E%3C/g%3E%3C/svg%3E");background-size:560px 90px;opacity:.38;animation:xm-drift-2 120s linear infinite}
+@keyframes xm-drift-2{to{transform:translate3d(-560px,0,0)}}
+/* étoiles filantes : un passage bref à intervalles irréguliers */
+.xm-shoot{position:absolute;top:12px;width:92px;height:2px;border-radius:2px;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.18) 35%,#FFF7DA);
+  filter:drop-shadow(0 0 3px #FFF1BF) drop-shadow(0 0 7px rgba(255,224,140,.8));
+  animation:xm-shoot 17s linear infinite}
+.xm-shoot.a{left:6%;animation-duration:17s;animation-delay:5s}
+.xm-shoot.b{left:50%;top:6px;animation-duration:26s;animation-delay:14s}
+@keyframes xm-shoot{
+  0%,88%{opacity:0;transform:translate(0,0) rotate(13deg)}
+  89%{opacity:1}
+  94.5%{opacity:0;transform:translate(180px,42px) rotate(13deg)}
+  100%{opacity:0;transform:translate(180px,42px) rotate(13deg)}}
+/* guirlande : fil festonné + ampoules qui clignotent en chenillard (ampoules ajoutées par le script) */
+.xm-garland{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 2px);height:36px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='36'%3E%3Cpath d='M0 5 Q28 27 56 5' fill='none' stroke='%23264A3C' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x 0 0}
+.xm-bulb{position:absolute;top:15px;width:8px;height:11px;margin-left:-4px;border-radius:50% 50% 48% 48%/38% 38% 62% 62%;
+  background:var(--c);box-shadow:0 0 6px 2px var(--g);animation:xm-blink 2.8s ease-in-out infinite}
+.xm-bulb::before{content:"";position:absolute;left:2px;top:-3px;width:4px;height:4px;border-radius:1px;background:#5C6B63}
+.xm-bulb.c1{--c:#FF5B4F;--g:rgba(255,91,79,.75)}
+.xm-bulb.c2{--c:#FFD66B;--g:rgba(255,214,107,.75);animation-delay:-.7s}
+.xm-bulb.c3{--c:#5CE39C;--g:rgba(92,227,156,.7);animation-delay:-1.4s}
+.xm-bulb.c4{--c:#73CDFF;--g:rgba(115,205,255,.75);animation-delay:-2.1s}
+@keyframes xm-blink{0%,100%{opacity:1}50%{opacity:.35;box-shadow:0 0 1px 0 var(--g)}}
+/* neige tassée sur le bas de l'en-tête */
+.xm-snowcap{position:absolute;left:0;right:0;bottom:0;height:10px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10'%3E%3Cpath d='M0 10 L0 5 Q7 1 14 4 Q20 7 27 3 Q35 0 42 4 Q50 8 60 5 L60 10 Z' fill='%23F4F9FC'/%3E%3C/svg%3E") repeat-x 0 0;
+  filter:drop-shadow(0 -1px 1px rgba(180,210,230,.35))}
 @media(prefers-reduced-motion:reduce){
-  .storm-layer{animation:none}
-  .storm-flash,.storm-bolt{display:none}
+  .xm-cloud,.xm-stars,.xm-bulb{animation:none}
+  .xm-shoot{display:none}
 }
 
-/* ---------- le chat noir qui traverse le bas de la page (après 20 s d'inactivité) ---------- */
-body:not(.halloween-theme) #hw-cat{display:none}
-#hw-cat{position:fixed;left:0;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);width:80px;z-index:4;pointer-events:none;
-  transform:translate3d(-140px,0,0);will-change:transform;filter:drop-shadow(0 2px 2px rgba(52,32,77,.28))}
-#hw-cat .cat-flip{display:block}
-#hw-cat.rtl .cat-flip{transform:scaleX(-1)}
-#hw-cat svg{display:block;width:100%;height:auto;overflow:visible}
-#hw-cat.walk{animation:cat-ltr var(--cat-dur,22s) linear forwards}
-#hw-cat.walk.rtl{animation-name:cat-rtl}
-@keyframes cat-ltr{from{transform:translate3d(-140px,0,0)}to{transform:translate3d(calc(100vw + 140px),0,0)}}
-@keyframes cat-rtl{from{transform:translate3d(calc(100vw + 140px),0,0)}to{transform:translate3d(-140px,0,0)}}
-#hw-cat .leg{animation:cat-step .38s ease-in-out infinite alternate}
-#hw-cat .leg.l-b,#hw-cat .leg.l-c{animation-delay:-.38s}
-#hw-cat .cat-bob{animation:cat-bob .38s ease-in-out infinite alternate}
-#hw-cat .cat-tail{transform-origin:26px 31px;animation:cat-tail 1.3s ease-in-out infinite alternate}
-@keyframes cat-step{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
-@keyframes cat-bob{from{transform:translateY(0)}to{transform:translateY(-1.3px)}}
-@keyframes cat-tail{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
-/* poses du chat : s'asseoir et se lécher la patte, ou s'arrêter et miauler */
-#hw-cat .cat-haunch,#hw-cat .cat-paw,#hw-cat .cat-mouth{opacity:0}
-#hw-cat .cat-haunch{transition:opacity .2s}
-#hw-cat .leg{transition:opacity .2s}
-#hw-cat .cat-paw{transform:translate(74px,37px) rotate(-110deg)}
-#hw-cat .cat-mouth{transform-origin:91px 26.5px}
-#hw-cat.stop .leg,#hw-cat.stop .cat-bob{animation:none}
-#hw-cat.sit .leg{animation:none}
-#hw-cat.sit .leg.l-a,#hw-cat.sit .leg.l-b{opacity:0}
-#hw-cat.sit .cat-haunch{opacity:1}
-#hw-cat.sit .cat-bob{transform-origin:36px 50px}
-#hw-cat.sit-in .cat-bob{animation:cat-bob-sit .45s ease-out forwards}
-#hw-cat.sit-in .leg.l-c,#hw-cat.sit-in .leg.l-d{animation:cat-leg-sit .45s ease-out forwards}
-#hw-cat.sit-in .cat-tail{animation:cat-tail-in .45s ease-out forwards}
-#hw-cat.lick .cat-bob{animation:cat-bob-lick .9s ease-in-out infinite alternate}
-#hw-cat.lick .leg.l-c{transform:translateY(-9px) scaleY(1.53)}
-#hw-cat.lick .leg.l-d{opacity:0}
-#hw-cat.lick .cat-paw{opacity:1;animation:cat-paw-lick .5s ease-in-out infinite alternate}
-#hw-cat.lick .cat-mouth{animation:cat-tongue .5s ease-in-out infinite alternate}
-#hw-cat.lick .cat-tail{animation:cat-tail-sit 1.4s ease-in-out infinite alternate}
-#hw-cat.sit-out .cat-bob{animation:cat-bob-stand .4s ease-in forwards}
-#hw-cat.sit-out .leg.l-c,#hw-cat.sit-out .leg.l-d{animation:cat-leg-stand .4s ease-in forwards}
-#hw-cat.sit-out .cat-tail{animation:cat-tail-out .4s ease-in forwards}
-#hw-cat.meow .cat-bob{transform-origin:60px 36px;animation:cat-bob-meow .45s ease-out forwards}
-#hw-cat.meow .cat-mouth{opacity:1;animation:cat-mouth .28s ease-in-out 4 alternate}
-@keyframes cat-bob-sit{from{transform:rotate(0)}to{transform:rotate(-22deg)}}
-@keyframes cat-bob-lick{from{transform:rotate(-22deg)}to{transform:rotate(-15deg)}}
-@keyframes cat-bob-stand{from{transform:rotate(-22deg)}to{transform:rotate(0)}}
-@keyframes cat-bob-meow{to{transform:rotate(-9deg)}}
-@keyframes cat-leg-sit{to{transform:translateY(-9px) scaleY(1.53)}}
-@keyframes cat-leg-stand{from{transform:translateY(-9px) scaleY(1.53)}to{transform:none}}
-@keyframes cat-paw-lick{from{transform:translate(74px,37px) rotate(-121deg)}to{transform:translate(74px,37px) rotate(-98deg)}}
-@keyframes cat-tail-in{from{transform:none}to{transform:translate(-6px,13px) rotate(-8deg)}}
-@keyframes cat-tail-sit{from{transform:translate(-6px,13px) rotate(-8deg)}to{transform:translate(-6px,13px) rotate(10deg)}}
-@keyframes cat-tail-out{from{transform:translate(-6px,13px) rotate(-8deg)}to{transform:none}}
-@keyframes cat-tongue{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(.8)}}
-@keyframes cat-mouth{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
-/* bulle « Miaou ! » (hors du dessin du chat, pour que le texte ne soit pas inversé) */
-#hw-cat .cat-say{position:absolute;bottom:100%;right:-6px;margin-bottom:8px;padding:3px 9px;border-radius:12px;background:#FFF3DC;color:#34204D;border:1.5px solid #FFD18A;font:700 13px/1.2 var(--body);white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
-#hw-cat .cat-say::after{content:"";position:absolute;top:100%;right:18px;border:5px solid transparent;border-top-color:#FFD18A}
-#hw-cat.rtl .cat-say{right:auto;left:-6px}
-#hw-cat.rtl .cat-say::after{right:auto;left:18px}
-#hw-cat.meow .cat-say{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){#hw-cat{display:none!important}}
+/* ---------- la neige qui tombe sur le haut de l'écran ---------- */
+#xm-snow{position:fixed;left:0;top:0;width:100%;height:68vh;pointer-events:none;z-index:10000;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 38%,transparent 100%);
+          mask-image:linear-gradient(180deg,#000 0%,#000 38%,transparent 100%)}
+#xm-snow.calm{z-index:30}
+body:not(.noel-theme) #xm-snow{display:none}
+@media(prefers-reduced-motion:reduce){#xm-snow{display:none}}
 
-/* ---------- bruit d'orage (bouton dans le ciel, en haut à droite) ---------- */
-.hw-sound{position:absolute;top:calc(env(safe-area-inset-top,0px) + 4px);right:max(14px,env(safe-area-inset-right,0px));z-index:2;width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%;font-size:19px;line-height:1;cursor:pointer;color:#fff;background:rgba(255,255,255,.1);border:1.5px solid #FFD18A;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-@media(min-width:601px){.hw-sound{right:max(24px,calc((100vw - 1180px)/2 + 18px))}}
-.hw-sound:hover{background:rgba(255,255,255,.2)}
-.hw-sound[aria-pressed="true"]{background:rgba(242,154,69,.3)}
-body:not(.halloween-theme) .hw-sound{display:none}
-.hw-sound.hint{animation:hw-sound-hint 2.6s ease-in-out 3}
-@keyframes hw-sound-hint{0%,100%{box-shadow:0 0 0 0 rgba(255,209,138,0)}50%{box-shadow:0 0 0 7px rgba(255,209,138,.3)}}
-@media(prefers-reduced-motion:reduce){.hw-sound.hint{animation:none}}
+/* ---------- le renne qui traverse le bas de la page (après 20 s d'inactivité) ---------- */
+body:not(.noel-theme) #xm-renne{display:none}
+#xm-renne{position:fixed;left:0;bottom:calc(env(safe-area-inset-bottom,0px) + 1px);width:92px;z-index:4;pointer-events:none;
+  transform:translate3d(-150px,0,0);will-change:transform;filter:drop-shadow(0 2px 2px rgba(20,50,74,.28))}
+#xm-renne .rn-flip{display:block}
+#xm-renne.rtl .rn-flip{transform:scaleX(-1)}
+#xm-renne svg{display:block;width:100%;height:auto;overflow:visible}
+#xm-renne.walk{animation:rn-ltr var(--rn-dur,22s) linear forwards}
+#xm-renne.walk.rtl{animation-name:rn-rtl}
+@keyframes rn-ltr{from{transform:translate3d(-150px,0,0)}to{transform:translate3d(calc(100vw + 150px),0,0)}}
+@keyframes rn-rtl{from{transform:translate3d(calc(100vw + 150px),0,0)}to{transform:translate3d(-150px,0,0)}}
+#xm-renne .leg{animation:rn-step .42s ease-in-out infinite alternate}
+#xm-renne .leg.l-b,#xm-renne .leg.l-c{animation-delay:-.42s}
+#xm-renne .rn-bob{animation:rn-bob .42s ease-in-out infinite alternate}
+#xm-renne .rn-head-in{animation:rn-nod .84s ease-in-out infinite alternate}
+#xm-renne .rn-scarf-tail{animation:rn-flutter .5s ease-in-out infinite alternate}
+#xm-renne .rn-bell{animation:rn-swing .42s ease-in-out infinite alternate}
+#xm-renne .rn-tail{animation:rn-wag .9s ease-in-out infinite alternate}
+@keyframes rn-step{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes rn-bob{from{transform:translateY(0)}to{transform:translateY(-1.6px)}}
+@keyframes rn-nod{from{transform:rotate(0)}to{transform:rotate(-4deg)}}
+@keyframes rn-flutter{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+@keyframes rn-swing{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+@keyframes rn-wag{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+/* poses du renne : brouter la neige, ou s'arrêter et secouer son grelot */
+#xm-renne .rn-head,#xm-renne .rn-tilt{transition:transform .55s ease-in-out}
+#xm-renne .leg{transition:transform .3s}
+#xm-renne.stop .leg,#xm-renne.stop .rn-bob{animation:none}
+#xm-renne.graze .rn-tilt{transform:rotate(7deg)}
+#xm-renne.graze .rn-head{transform:rotate(80deg)}
+#xm-renne.graze .rn-head-in{animation:rn-nibble .32s ease-in-out infinite alternate}
+#xm-renne.graze .rn-bell{animation:none;transform:rotate(-60deg)}
+#xm-renne.bell .rn-head{transform:rotate(-9deg)}
+#xm-renne.bell .rn-head-in{animation:rn-shake .16s ease-in-out infinite alternate}
+#xm-renne.bell .rn-bell{animation:rn-swing .16s ease-in-out infinite alternate}
+@keyframes rn-nibble{from{transform:rotate(0)}to{transform:rotate(-5deg)}}
+@keyframes rn-shake{from{transform:rotate(-7deg)}to{transform:rotate(6deg)}}
+/* bulle « Joyeux Noël ! » (hors du dessin, pour que le texte ne soit pas inversé) */
+#xm-renne .rn-say{position:absolute;bottom:100%;right:-10px;margin-bottom:2px;padding:3px 9px;border-radius:12px;background:#FFF7E3;color:#14324A;border:1.5px solid #C8302A;font:700 13px/1.2 var(--body);white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
+#xm-renne .rn-say::after{content:"";position:absolute;top:100%;right:22px;border:5px solid transparent;border-top-color:#C8302A}
+#xm-renne.rtl .rn-say{right:auto;left:-10px}
+#xm-renne.rtl .rn-say::after{right:auto;left:22px}
+#xm-renne.bell .rn-say{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){#xm-renne{display:none!important}}
+
+/* ---------- musique de Noël (bouton dans le ciel, en haut à droite) ---------- */
+.xm-sound{position:absolute;top:calc(env(safe-area-inset-top,0px) + 4px);right:max(14px,env(safe-area-inset-right,0px));z-index:2;width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%;font-size:19px;line-height:1;cursor:pointer;color:#fff;background:rgba(255,255,255,.1);border:1.5px solid #F2D78E;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+@media(min-width:601px){.xm-sound{right:max(24px,calc((100vw - 1180px)/2 + 18px))}}
+.xm-sound:hover{background:rgba(255,255,255,.2)}
+.xm-sound[aria-pressed="true"]{background:rgba(200,48,42,.35)}
+body:not(.noel-theme) .xm-sound{display:none}
+.xm-sound.hint{animation:xm-sound-hint 2.6s ease-in-out 3}
+@keyframes xm-sound-hint{0%,100%{box-shadow:0 0 0 0 rgba(242,215,142,0)}50%{box-shadow:0 0 0 7px rgba(242,215,142,.3)}}
+@media(prefers-reduced-motion:reduce){.xm-sound.hint{animation:none}}
 </style>
 </head>
-<body class="halloween-theme">
+<body class="noel-theme">
 <div id="brand-splash" role="status" aria-label="Chargement de la Boussole des freins à l’emploi">
   <div class="splash-compass" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="sc-face" cx="100" cy="100" r="92"/><circle class="sc-ring" cx="100" cy="100" r="92"/><circle class="sc-ticks" cx="100" cy="100" r="68"/><text class="sc-cardinal" x="100" y="17" dominant-baseline="central">N</text><text class="sc-cardinal" x="183" y="100" dominant-baseline="central">E</text><text class="sc-cardinal" x="100" y="183" dominant-baseline="central">S</text><text class="sc-cardinal" x="17" y="100" dominant-baseline="central">O</text><g class="sc-needle"><polygon class="sc-n" points="100,40 111,100 89,100"/><polygon class="sc-s" points="100,160 111,100 89,100"/></g><circle class="sc-pin" cx="100" cy="100" r="7"/></svg></div>
   <div class="splash-title">La boussole des freins à l’emploi</div>
@@ -493,11 +493,11 @@ body:not(.halloween-theme) .hw-sound{display:none}
 </div>
 
 <header class="app-topbar" aria-label="En-tête de l'application">
-  <div class="storm" aria-hidden="true"><div class="storm-layer l1"></div><div class="storm-layer l2"></div><div class="storm-layer l3"></div><div class="storm-flash a"></div><div class="storm-flash b"></div><div class="storm-flash c"></div><span class="storm-bolt a"><svg viewBox="0 0 34 92" preserveAspectRatio="xMidYMin meet"><path d="M20 0 L12 22 L22 25 L8 52 L17 55 L5 88"/><path d="M17 55 L26 70" /></svg></span><span class="storm-bolt b"><svg viewBox="0 0 34 92" preserveAspectRatio="xMidYMin meet"><path d="M16 0 L24 20 L14 24 L26 50 L16 54 L28 88"/><path d="M14 24 L6 38" /></svg></span><span class="storm-bolt c"><svg viewBox="0 0 34 92" preserveAspectRatio="xMidYMin meet"><path d="M22 0 L13 26 L21 28 L10 56 L18 58 L9 88"/><path d="M21 28 L29 44" /></svg></span></div>
+  <div class="xm-sky" aria-hidden="true"><div class="xm-stars s1"></div><div class="xm-stars s2"></div><div class="xm-cloud l1"></div><div class="xm-cloud l2"></div><span class="xm-shoot a"></span><span class="xm-shoot b"></span><div class="xm-garland"></div><div class="xm-snowcap"></div></div>
   <div class="app-logo" aria-hidden="true">🧭</div>
   <div class="app-brand"><strong>La boussole des freins à l’emploi</strong><span>REPÈRES & SOLUTIONS · HAUTE-VIENNE</span></div>
   <div class="app-top-pill">OUTIL PRO</div>
-  <button class="hw-sound hint" id="hw-sound" type="button" aria-pressed="false" aria-label="Activer le bruit d'orage" title="Activer le bruit d'orage">🔇</button>
+  <button class="xm-sound hint" id="xm-sound" type="button" aria-pressed="false" aria-label="Activer la musique de Noël" title="Activer la musique de Noël">🔕</button>
 </header>
 <header class="nav" id="nav" hidden>
   <div class="wrap">
@@ -1901,46 +1901,184 @@ if (
 }
 
 </script>
-<div id="hw-cat" aria-hidden="true" hidden><div class="cat-flip"><svg viewBox="0 0 110 60" aria-hidden="true"><g fill="#0B0612"><path class="cat-tail" d="M26 31 Q6 31 7 14 Q8 5 15 8" fill="none" stroke="#0B0612" stroke-width="4.5" stroke-linecap="round"/><rect class="leg l-a" x="31.4" y="40" width="5.2" height="17" rx="2.6" style="transform-origin:34px 40px"/><rect class="leg l-b" x="40.4" y="41" width="5.2" height="16" rx="2.6" style="transform-origin:43px 41px"/><g class="cat-haunch"><ellipse cx="38" cy="45.5" rx="15" ry="11.5"/><ellipse cx="51" cy="55.2" rx="8" ry="2.6"/></g><g class="cat-bob"><ellipse cx="52" cy="32" rx="27" ry="11.5"/><path d="M70 30 Q74 18 82 16 L90 26 Q80 38 70 38 Z"/><circle cx="86" cy="20" r="11"/><path d="M77 14 L78 1 L87 10 Z"/><path d="M85 10 L94 1 L96 15 Z"/><rect class="cat-paw" x="-2.8" y="0" width="5.6" height="20" rx="2.8" fill="#2F2448"/><ellipse class="cat-mouth" cx="91" cy="26.5" rx="3" ry="2.4" fill="#E0607E"/></g><rect class="leg l-c" x="63.4" y="40" width="5.2" height="17" rx="2.6" style="transform-origin:66px 40px"/><rect class="leg l-d" x="72.4" y="40" width="5.2" height="16" rx="2.6" style="transform-origin:75px 40px"/></g><g fill="#C8F25A" class="cat-bob"><ellipse cx="82" cy="19" rx="2.6" ry="3"/><ellipse cx="91" cy="19" rx="2.6" ry="3"/></g><g fill="#0B0612" class="cat-bob"><ellipse cx="82" cy="19" rx=".8" ry="2.6"/><ellipse cx="91" cy="19" rx=".8" ry="2.6"/></g></svg></div><span class="cat-say" aria-hidden="true">Miaou !</span></div>
+<canvas id="xm-snow" aria-hidden="true"></canvas>
+<div id="xm-renne" aria-hidden="true" hidden><div class="rn-flip"><svg viewBox="0 0 120 102" aria-hidden="true">
+<g class="leg l-b" style="transform-origin:30.5px 66px"><rect x="28" y="62" width="5" height="34" rx="2.5" fill="#6A3F26"/><rect x="27.5" y="94" width="6" height="7" rx="1.6" fill="#33200F"/></g>
+<g class="leg l-d" style="transform-origin:66.5px 66px"><rect x="64" y="62" width="5" height="34" rx="2.5" fill="#6A3F26"/><rect x="63.5" y="94" width="6" height="7" rx="1.6" fill="#33200F"/></g>
+<g class="leg l-a" style="transform-origin:36.5px 66px"><rect x="34" y="62" width="5" height="34" rx="2.5" fill="#83512F"/><rect x="33.5" y="94" width="6" height="7" rx="1.6" fill="#3B2416"/></g>
+<g class="leg l-c" style="transform-origin:72.5px 66px"><rect x="70" y="62" width="5" height="34" rx="2.5" fill="#83512F"/><rect x="69.5" y="94" width="6" height="7" rx="1.6" fill="#3B2416"/></g>
+<g class="rn-tilt" style="transform-origin:30px 64px"><g class="rn-bob">
+<ellipse class="rn-tail" style="transform-origin:27px 55px" cx="24" cy="53" rx="5.5" ry="4" fill="#F4E9DA" transform="rotate(-20 24 53)"/>
+<ellipse cx="52" cy="60" rx="29" ry="14" fill="#8A5636"/>
+<ellipse cx="55" cy="66.5" rx="19" ry="6.5" fill="#C9976A" opacity=".75"/>
+<g class="rn-head" style="transform-origin:72px 58px"><g class="rn-head-in" style="transform-origin:72px 58px">
+<path d="M64 61 Q68 40 84 32 L93 39 Q80 46 80 62 Z" fill="#8A5636"/>
+<g fill="none" stroke="#D8B27A" stroke-width="2.6" stroke-linecap="round"><path d="M87 25 Q84 14 77 9 M84 16 L77 16 M81 11 L82 4"/><path d="M91 24 Q93 13 99 7 M93 15 L99 15 M96 10 L95 3"/></g>
+<ellipse cx="83" cy="27" rx="5.6" ry="2.5" fill="#7A4A2E" transform="rotate(-28 83 27)"/><ellipse cx="83.5" cy="27" rx="3.4" ry="1.2" fill="#E2B488" transform="rotate(-28 83.5 27)"/>
+<ellipse cx="92" cy="32" rx="11" ry="8.5" fill="#8A5636" transform="rotate(15 92 32)"/>
+<ellipse cx="102" cy="37" rx="6.6" ry="5" fill="#C9976A"/>
+<ellipse cx="107.4" cy="35.8" rx="2.6" ry="2.1" fill="#3B2416"/>
+<circle cx="93" cy="29.5" r="1.8" fill="#1B120C"/><circle cx="93.6" cy="28.9" r=".6" fill="#fff"/>
+<path d="M70 41 Q77 44 85 47 L84.5 52.5 Q77 49.5 69.5 46.5 Z" fill="#C8302A"/>
+<g class="rn-scarf-tail" style="transform-origin:83px 51px"><path d="M81 51 L77 66 L82.5 67 L85.5 52 Z" fill="#A8231C"/><path d="M79.4 58 L84 59 M78.4 62.4 L83 63.4" stroke="#fff" stroke-width="1.3"/></g>
+<g class="rn-bell" style="transform-origin:76px 48.5px"><path d="M76 48.5 V51.4" stroke="#7A5A14" stroke-width="1"/><circle cx="76" cy="54.6" r="3.4" fill="#E8B83E" stroke="#A57C16" stroke-width=".9"/><path d="M73.9 55.2 H78.1" stroke="#8A6512" stroke-width=".9"/><circle cx="75" cy="53.4" r=".9" fill="#FFF2C4"/></g>
+</g></g>
+</g></g>
+</svg></div><span class="rn-say">Joyeux Noël !</span></div>
 <script>
-/* Chat noir : traverse le bas de l'écran quand personne n'a touché à la boussole depuis 20 secondes.
-   Pendant la traversée, il s'arrête : une fois pour s'asseoir et se lécher la patte (4 à 5 s, à un endroit
-   différent à chaque passage), et de temps en temps ailleurs pour miauler une fois. */
+/* Guirlande lumineuse : une ampoule au creux de chaque feston, couleurs en alternance. */
 (() => {
-  const cat = document.getElementById('hw-cat');
-  if (!cat) return;
+  const g = document.querySelector('.xm-garland');
+  if (!g) return;
+  const STEP = 56;   /* largeur d'un feston (identique au motif du fil en CSS) */
+  let w = 0;
+  const build = () => {
+    const W = g.clientWidth;
+    if (!W || W === w) return;
+    w = W;
+    const f = document.createDocumentFragment();
+    for (let i = 0, n = Math.ceil(W / STEP) + 1; i < n; i++) {
+      const b = document.createElement('span');
+      b.className = 'xm-bulb c' + (i % 4 + 1);
+      b.style.left = (STEP / 2 + i * STEP) + 'px';
+      f.appendChild(b);
+    }
+    g.textContent = '';
+    g.appendChild(f);
+  };
+  build();
+  window.addEventListener('resize', build);
+})();
+</script>
+<script>
+/* NEIGE — des flocons tombent doucement sur le haut de l'écran et disparaissent vers le milieu.
+   Dessin sur un canevas transparent qui ne bloque aucun clic. Arrêtée quand l'onglet est caché
+   et absente si l'appareil demande de réduire les animations. */
+(() => {
+  const cv = document.getElementById('xm-snow');
+  if (!cv || !cv.getContext) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const ctx = cv.getContext('2d');
+  const rand = (a, b) => a + Math.random() * (b - a);
+  let W = 0, H = 0, flakes = [], raf = 0, last = 0, wind = 0, clock = 0;
+
+  function flake(anywhere) {
+    const k = Math.random();
+    const r = k < 0.6 ? rand(1, 2) : (k < 0.9 ? rand(2, 3.2) : rand(3.6, 5.6));
+    return {
+      x: rand(0, W), y: anywhere ? rand(-20, H) : rand(-40, -8), r,
+      vy: 12 + r * 8 + rand(0, 8),             /* les gros flocons, plus proches, tombent plus vite */
+      sway: rand(6, 20), ph: rand(0, 6.3), fq: rand(0.4, 1.1),
+      a: rand(0.7, 1), star: r > 3.5, rot: rand(0, 6.3), vr: rand(-0.6, 0.6)
+    };
+  }
+
+  function size() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth;
+    H = Math.round(window.innerHeight * 0.68);
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(130, Math.max(45, W * H / 4200)));
+    while (flakes.length < n) flakes.push(flake(true));
+    flakes.length = n;
+  }
+
+  function drawStar(f, x) {
+    ctx.save();
+    ctx.translate(x, f.y);
+    ctx.rotate(f.rot);
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3, c = Math.cos(a), s = Math.sin(a), m = f.r * 0.55, b = f.r * 0.32;
+      ctx.moveTo(0, 0); ctx.lineTo(c * f.r, s * f.r);
+      ctx.moveTo(c * m, s * m); ctx.lineTo(c * m + Math.cos(a + 0.8) * b, s * m + Math.sin(a + 0.8) * b);
+      ctx.moveTo(c * m, s * m); ctx.lineTo(c * m + Math.cos(a - 0.8) * b, s * m + Math.sin(a - 0.8) * b);
+    }
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(70,105,140,.35)'; ctx.lineWidth = 2.6; ctx.stroke();   /* liseré : visible aussi sur fond clair */
+    ctx.strokeStyle = 'rgba(255,255,255,' + f.a + ')'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.restore();
+  }
+
+  function frame(t) {
+    raf = 0;
+    const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016;
+    last = t; clock += dt;
+    wind = Math.sin(clock * 0.09) * 9 + Math.sin(clock * 0.23) * 4;   /* petites rafales lentes */
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      f.y += f.vy * dt;
+      f.x += wind * dt * (0.5 + f.r / 6);
+      f.ph += f.fq * dt;
+      f.rot += f.vr * dt;
+      if (f.y > H + 10 || f.x < -30 || f.x > W + 30) { Object.assign(f, flake(false)); continue; }
+      const x = f.x + Math.sin(f.ph) * f.sway;
+      if (f.star) { drawStar(f, x); continue; }
+      ctx.beginPath();
+      ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(70,105,140,.32)';
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    }
+    if (!cv.classList.contains('calm') && !document.getElementById('brand-splash')) cv.classList.add('calm');
+    loop();
+  }
+
+  function loop() {
+    const on = !document.hidden && !reduce.matches && document.body.classList.contains('noel-theme');
+    if (on && !raf) raf = window.requestAnimationFrame(frame);
+    if (!on) { last = 0; ctx.clearRect(0, 0, W, H); }
+  }
+
+  size();
+  window.addEventListener('resize', size);
+  document.addEventListener('visibilitychange', loop);
+  if (reduce.addEventListener) reduce.addEventListener('change', loop);
+  loop();
+})();
+</script>
+<script>
+/* Renne : traverse le bas de l'écran quand personne n'a touché à la boussole depuis 20 secondes.
+   Pendant la traversée, il s'arrête : une fois pour brouter un peu de neige (4 à 5 s, à un endroit
+   différent à chaque passage), et de temps en temps ailleurs pour secouer son grelot (« Joyeux Noël ! »). */
+(() => {
+  const rn = document.getElementById('xm-renne');
+  if (!rn) return;
   const IDLE_MS = 20000, SPEED = 60; /* px par seconde */
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   let last = Date.now(), walking = false, rtl = true, watcher = null;
   const poke = () => { last = Date.now(); };
   const wait = ms => new Promise(r => window.setTimeout(r, ms));
   const rand = (a, b) => a + Math.random() * (b - a);
-  const clearPose = () => cat.classList.remove('stop', 'sit', 'sit-in', 'lick', 'sit-out', 'meow');
+  const clearPose = () => rn.classList.remove('stop', 'graze', 'bell');
   ['pointerdown','pointermove','keydown','scroll','wheel','touchstart','touchmove','click']
     .forEach(ev => window.addEventListener(ev, poke, {passive:true, capture:true}));
 
-  /* s'assoit, se lèche la patte 4 à 5 s, se relève */
-  async function lick(anim) {
+  /* baisse la tête, broute 4 à 5 s, se redresse */
+  async function graze(anim) {
     anim.pause();
-    cat.classList.add('sit', 'sit-in');
-    await wait(450);
-    cat.classList.replace('sit-in', 'lick');
-    await wait(rand(4000, 5000));
-    cat.classList.replace('lick', 'sit-out');
-    await wait(400);
+    rn.classList.add('stop', 'graze');
+    await wait(rand(4600, 5600));
+    rn.classList.remove('graze');
+    await wait(600);
     clearPose();
     anim.play();
   }
 
-  /* s'arrête, lève la tête, miaule une fois */
-  async function meow(anim) {
+  /* s'arrête, lève la tête et secoue son grelot */
+  async function bell(anim) {
     anim.pause();
-    cat.classList.add('stop');
-    await wait(120);
-    cat.classList.add('meow');
-    await wait(1500);
-    cat.classList.remove('meow');
-    await wait(250);
+    rn.classList.add('stop');
+    await wait(150);
+    rn.classList.add('bell');
+    document.dispatchEvent(new CustomEvent('xm-grelot'));   /* le module de musique fait tinter le grelot, s'il est activé */
+    await wait(1700);
+    rn.classList.remove('bell');
+    await wait(450);
     clearPose();
     anim.play();
   }
@@ -1948,14 +2086,14 @@ if (
   /* Choisit où il s'arrête. f = avancée à l'écran dans le sens de la marche (0 = entrée, 1 = sortie) ;
      p = avancée correspondante dans l'animation (qui démarre et finit hors de l'écran). */
   function planStops() {
-    const W = window.innerWidth, travel = W + 280, span = Math.max(1, W - 80);
-    const toP = f => (rtl ? (W + 140 - (1 - f) * span) : (f * span + 140)) / travel;
-    const fl = rand(0.55, 0.85);
-    const stops = [{p: toP(fl), run: lick}];
-    if (Math.random() < 0.4) {
-      let fm = rand(0.12, 0.88), tries = 0;
-      while (Math.abs(fm - fl) < 0.2 && tries++ < 10) fm = rand(0.12, 0.88);
-      if (Math.abs(fm - fl) >= 0.2) stops.push({p: toP(fm), run: meow});
+    const W = window.innerWidth, travel = W + 300, span = Math.max(1, W - 92);
+    const toP = f => (rtl ? (W + 150 - (1 - f) * span) : (f * span + 150)) / travel;
+    const fg = rand(0.5, 0.85);
+    const stops = [{p: toP(fg), run: graze}];
+    if (Math.random() < 0.5) {
+      let fb = rand(0.12, 0.88), tries = 0;
+      while (Math.abs(fb - fg) < 0.2 && tries++ < 10) fb = rand(0.12, 0.88);
+      if (Math.abs(fb - fg) >= 0.2) stops.push({p: toP(fb), run: bell});
     }
     return stops.sort((a, b) => a.p - b.p);
   }
@@ -1973,150 +2111,170 @@ if (
     }, 100);
   }
 
-  cat.addEventListener('animationend', e => {
-    if (e.target !== cat || !String(e.animationName).startsWith('cat-')) return;
+  rn.addEventListener('animationend', e => {
+    if (e.target !== rn || !/^rn-(ltr|rtl)$/.test(e.animationName)) return;
     window.clearInterval(watcher); watcher = null;
     clearPose();
-    cat.classList.remove('walk','rtl');
-    cat.hidden = true;
+    rn.classList.remove('walk','rtl');
+    rn.hidden = true;
     walking = false;
     last = Date.now();   /* le prochain passage attend à nouveau 20 s d'inactivité */
   });
   window.setInterval(() => {
     if (walking || document.hidden || reduce.matches) return;
-    if (!document.body.classList.contains('halloween-theme')) return;
+    if (!document.body.classList.contains('noel-theme')) return;
     if (document.getElementById('brand-splash')) return;
     if (Date.now() - last < IDLE_MS) return;
     walking = true;
     rtl = !rtl;   /* il change de sens à chaque passage */
-    const dur = Math.min(40, Math.max(14, (window.innerWidth + 280) / SPEED));
-    cat.style.setProperty('--cat-dur', dur.toFixed(1) + 's');
-    cat.classList.toggle('rtl', rtl);
-    cat.hidden = false;
-    void cat.offsetWidth;
-    cat.classList.add('walk');
-    const anim = cat.getAnimations().find(a => /^cat-(ltr|rtl)$/.test(a.animationName));
+    const dur = Math.min(40, Math.max(14, (window.innerWidth + 300) / SPEED));
+    rn.style.setProperty('--rn-dur', dur.toFixed(1) + 's');
+    rn.classList.toggle('rtl', rtl);
+    rn.hidden = false;
+    void rn.offsetWidth;
+    rn.classList.add('walk');
+    const anim = rn.getAnimations().find(a => /^rn-(ltr|rtl)$/.test(a.animationName));
     if (anim) watch(anim, dur);
   }, 1000);
 })();
 </script>
 <script>
-/* BRUIT D'ORAGE — pluie douce, vent, et tonnerre calé sur chaque éclair du ciel.
+/* MUSIQUE DE NOËL — boîte à musique (« Vive le vent », air traditionnel), vent d'hiver très doux,
+   carillon calé sur chaque étoile filante du ciel, et grelot quand le renne le secoue.
    Sons générés par le navigateur (Web Audio) : aucun fichier à héberger.
-   Désactivé par défaut : les navigateurs exigent un geste de l'utilisateur pour lancer un son.
-   Le choix (son activé) est mémorisé sur l'appareil. */
+   Désactivée par défaut : les navigateurs exigent un geste de l'utilisateur pour lancer un son.
+   Le choix (musique activée) est mémorisé sur l'appareil. */
 (() => {
-  const btn = document.getElementById('hw-sound');
+  const btn = document.getElementById('xm-sound');
   if (!btn) return;
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) { btn.hidden = true; return; }
-  const KEY = 'boussole-orage-son';
-  const FLASH_AT = 0.87;      /* l'éclair démarre à 87 % de son cycle CSS (@keyframes storm-strike) */
+  const KEY = 'boussole-noel-son';
+  const SHOOT_AT = 0.89;      /* l'étoile filante apparaît à 89 % de son cycle CSS (@keyframes xm-shoot) */
   const MASTER_LEVEL = 0.6;   /* volume général (doux) */
-  let ctx = null, master = null, bufs = null, enabled = false, waiting = false, timers = [];
+  const BEAT = 0.36;          /* durée d'un temps de la mélodie, en secondes */
+  const TUNE_EVERY = 60000;   /* la mélodie revient toutes les minutes ; entre-temps : vent et carillons */
+  let ctx = null, master = null, bus = null, noise = null, enabled = false, waiting = false, timers = [];
   const rand = (a, b) => a + Math.random() * (b - a);
 
-  function makeBuffers() {
+  /* « Vive le vent » (refrain, domaine public) : [note, durée en temps] ; basse sur les temps 1 et 3 */
+  const N = {C4:261.63, D4:293.66, F4:349.23, G3:196.00, C5:523.25, D5:587.33, E5:659.26, F5:698.46, G5:783.99};
+  const A = [['E5',1],['E5',1],['E5',2], ['E5',1],['E5',1],['E5',2], ['E5',1],['G5',1],['C5',1.5],['D5',.5], ['E5',4]];
+  const B = [['F5',1],['F5',1],['F5',1.5],['F5',.5], ['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5]];
+  const MELODY = [...A, ...B, ['E5',1],['D5',1],['D5',1],['E5',1], ['D5',2],['G5',2],
+                  ...A, ...B, ['G5',1],['G5',1],['F5',1],['D5',1], ['C5',4]];
+  const BASS = ['C4','C4','C4','C4','F4','C4','D4','G3', 'C4','C4','C4','C4','F4','C4','G3','C4'];
+
+  function makeNoise() {
     const sr = ctx.sampleRate;
-    const white = ctx.createBuffer(1, sr * 3, sr), w = white.getChannelData(0);
+    const white = ctx.createBuffer(1, sr * 2, sr), w = white.getChannelData(0);
     for (let i = 0; i < w.length; i++) w[i] = Math.random() * 2 - 1;
     const brown = ctx.createBuffer(1, sr * 4, sr), b = brown.getChannelData(0);
-    let last = 0;
-    for (let i = 0; i < b.length; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; b[i] = last * 3.5; }
-    bufs = { white, brown };
+    let l = 0;
+    for (let i = 0; i < b.length; i++) { l = (l + 0.02 * (Math.random() * 2 - 1)) / 1.02; b[i] = l * 3.5; }
+    noise = { white, brown };
   }
 
+  /* vent d'hiver : bruit brun filtré, à peine audible, qui respire lentement */
   function startAmbient() {
-    /* pluie : bruit blanc filtré, légère houle lente */
-    const rain = ctx.createBufferSource(); rain.buffer = bufs.white; rain.loop = true;
-    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 900;
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 7000;
-    const rg = ctx.createGain(); rg.gain.value = 0.04;
-    rain.connect(hp); hp.connect(lp); lp.connect(rg); rg.connect(master);
-    const l1 = ctx.createOscillator(); l1.frequency.value = 0.11;
-    const l1g = ctx.createGain(); l1g.gain.value = 0.012;
-    l1.connect(l1g); l1g.connect(rg.gain);
-    /* vent : bruit brun, filtre qui respire */
-    const wind = ctx.createBufferSource(); wind.buffer = bufs.brown; wind.loop = true;
-    const wlp = ctx.createBiquadFilter(); wlp.type = 'lowpass'; wlp.frequency.value = 420;
-    const wg = ctx.createGain(); wg.gain.value = 0.12;
-    wind.connect(wlp); wlp.connect(wg); wg.connect(master);
-    const l2 = ctx.createOscillator(); l2.frequency.value = 0.07;
-    const l2g = ctx.createGain(); l2g.gain.value = 0.05;
-    l2.connect(l2g); l2g.connect(wg.gain);
-    const l3 = ctx.createOscillator(); l3.frequency.value = 0.05;
-    const l3g = ctx.createGain(); l3g.gain.value = 140;
-    l3.connect(l3g); l3g.connect(wlp.frequency);
-    [rain, l1, wind, l2, l3].forEach(n => n.start());
+    const wind = ctx.createBufferSource(); wind.buffer = noise.brown; wind.loop = true;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 340;
+    const g = ctx.createGain(); g.gain.value = 0.07;
+    wind.connect(lp); lp.connect(g); g.connect(master);
+    const l1 = ctx.createOscillator(); l1.frequency.value = 0.06;
+    const l1g = ctx.createGain(); l1g.gain.value = 0.035;
+    l1.connect(l1g); l1g.connect(g.gain);
+    const l2 = ctx.createOscillator(); l2.frequency.value = 0.045;
+    const l2g = ctx.createGain(); l2g.gain.value = 110;
+    l2.connect(l2g); l2g.connect(lp.frequency);
+    [wind, l1, l2].forEach(n => n.start());
   }
 
-  /* craquement sec de l'éclair : petites rafales de bruit filtré */
-  function crack(t, level) {
-    const src = ctx.createBufferSource(); src.buffer = bufs.white;
-    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = rand(1400, 2600); bp.Q.value = 0.7;
-    const g = ctx.createGain(); g.gain.value = 0;
-    src.connect(bp); bp.connect(g); g.connect(master);
-    const n = Math.floor(rand(5, 9)); let x = t;
-    for (let i = 0; i < n; i++) {
-      const dec = rand(0.02, 0.045), a = level * rand(0.4, 1) * (1 - i / (n + 1));
+  /* une lame de boîte à musique : fondamentale + harmoniques métalliques qui s'éteignent vite */
+  function tine(t, f, v, dur = 1.6) {
+    [[1, 1, dur], [2, 0.22, dur * 0.55], [5.4, 0.07, dur * 0.25]].forEach(([m, k, d]) => {
+      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f * m;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(v * k, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(bus);
+      o.start(t); o.stop(t + d + 0.05);
+    });
+  }
+
+  function playTune() {
+    if (!enabled || !bus) return;
+    const t0 = ctx.currentTime + 0.15;
+    let t = t0;
+    MELODY.forEach(([n, d]) => { tine(t, N[n], 0.11, Math.max(0.9, d * BEAT * 2.2)); t += d * BEAT; });
+    BASS.forEach((n, i) => { tine(t0 + i * 4 * BEAT, N[n], 0.05, 1.8); tine(t0 + (i * 4 + 2) * BEAT, N[n], 0.035, 1.5); });
+  }
+
+  /* grelots : petites cloches très aiguës frappées en rafale */
+  function jingle(t, shakes = 9, level = 0.05) {
+    let x = t;
+    for (let i = 0; i < shakes; i++) {
+      for (let j = 0; j < 3; j++) {
+        const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = rand(2600, 5600);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, x);
+        g.gain.exponentialRampToValueAtTime(level * rand(0.5, 1), x + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.0001, x + rand(0.12, 0.25));
+        o.connect(g); g.connect(bus); o.start(x); o.stop(x + 0.3);
+      }
+      const src = ctx.createBufferSource(); src.buffer = noise.white;
+      const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 6000;
+      const g = ctx.createGain();
       g.gain.setValueAtTime(0.0001, x);
-      g.gain.linearRampToValueAtTime(a, x + 0.004);
-      g.gain.exponentialRampToValueAtTime(0.0008, x + 0.004 + dec);
-      x += 0.004 + dec + rand(0.01, 0.03);
+      g.gain.exponentialRampToValueAtTime(level * 0.5, x + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, x + 0.07);
+      src.connect(hp); hp.connect(g); g.connect(bus);
+      src.start(x, rand(0, 1.5)); src.stop(x + 0.1);
+      x += rand(0.09, 0.15);
     }
-    src.start(t, rand(0, 1.5)); src.stop(x + 0.1);
   }
 
-  /* grondement : bruit brun grave, qui s'éteint par vagues */
-  function rumble(t, dur, level) {
-    const src = ctx.createBufferSource(); src.buffer = bufs.brown; src.loop = true;
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(380, t); lp.frequency.exponentialRampToValueAtTime(70, t + dur);
-    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(level, t + 0.35);
-    let x = t + 0.35;
-    while (x < t + dur - 1.2) {
-      const nx = Math.min(x + rand(0.5, 1.1), t + dur - 0.6);
-      g.gain.linearRampToValueAtTime(level * rand(0.45, 1) * (1 - (x - t) / dur), nx);
-      x = nx;
-    }
-    g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
-    src.connect(lp); lp.connect(g); g.connect(master);
-    src.start(t, rand(0, 2)); src.stop(t + dur + 0.1);
-  }
-
-  function thunder(cycleMs) {
+  /* carillon de l'étoile filante : petite cascade de notes aiguës */
+  function sparkle() {
     const t = ctx.currentTime + 0.02;
-    const gap = Math.min(0.9, Math.max(0.3, cycleMs * 0.03 / 1000)); /* même écart que le double éclat visuel */
-    crack(t, 0.3);
-    crack(t + gap, 0.18);
-    rumble(t + 0.12, rand(3.6, 5.2), 0.55);
+    [2093.0, 1760.0, 1568.0, 1318.5, 1174.7, 1046.5].forEach((f, i) => tine(t + i * 0.075, f, 0.045, 1.2));
   }
 
-  /* Synchronisation : on lit l'horloge de l'animation CSS de chaque éclair et on programme le tonnerre au même instant. */
+  /* Synchronisation : on lit l'horloge de l'animation CSS de chaque étoile filante et on programme le carillon au même instant. */
   function sched(el) {
     if (!enabled) return;
-    const a = el.getAnimations().find(x => x.animationName === 'storm-strike');
-    if (!a || a.currentTime == null) return;   /* pas d'éclair affiché (ex. animations réduites) : pas de tonnerre */
-    const tm = a.effect.getComputedTiming(), dur = tm.duration, at = dur * FLASH_AT;
+    const a = el.getAnimations().find(x => x.animationName === 'xm-shoot');
+    if (!a || a.currentTime == null) return;   /* pas d'étoile filante affichée (ex. animations réduites) : pas de carillon */
+    const tm = a.effect.getComputedTiming(), dur = tm.duration, at = dur * SHOOT_AT;
     const t = Number(a.currentTime) - tm.delay;
     let wait = t < 0 ? at - t : (at - (t % dur) + dur) % dur;
     if (wait < 80) wait += dur;
     timers.push(window.setTimeout(() => {
       if (!enabled) return;
-      if (!document.body.classList.contains('halloween-theme')) { setState(false); return; }
-      if (!document.hidden && ctx.state === 'running') thunder(dur);
+      if (!document.body.classList.contains('noel-theme')) { setState(false); return; }
+      if (!document.hidden && ctx.state === 'running') sparkle();
       sched(el);
     }, wait));
   }
 
-  /* waiting : le son est voulu mais le navigateur attend un premier geste de la personne pour l'autoriser */
+  function tuneLoop() {
+    if (!enabled) return;
+    if (!document.hidden && ctx.state === 'running') playTune();
+    timers.push(window.setTimeout(tuneLoop, TUNE_EVERY));
+  }
+
+  document.addEventListener('xm-grelot', () => {
+    if (enabled && !waiting && ctx && ctx.state === 'running' && !document.hidden) jingle(ctx.currentTime + 0.05, 11, 0.06);
+  });
+
+  /* waiting : la musique est voulue mais le navigateur attend un premier geste de la personne pour l'autoriser */
   function ui() {
     const live = enabled && !waiting;
     btn.setAttribute('aria-pressed', String(live));
-    const label = waiting ? "Lancer le bruit d'orage" : (enabled ? "Couper le bruit d'orage" : "Activer le bruit d'orage");
+    const label = waiting ? 'Lancer la musique de Noël' : (enabled ? 'Couper la musique de Noël' : 'Activer la musique de Noël');
     btn.setAttribute('aria-label', label); btn.title = label;
-    btn.textContent = live ? '🔊' : '🔇';
+    btn.textContent = live ? '🔔' : '🔕';
   }
 
   async function setState(on, remember = true) {
@@ -2128,32 +2286,42 @@ if (
     if (on) {
       btn.classList.remove('hint');
       if (!ctx) {
-        ctx = new AC(); makeBuffers();
+        ctx = new AC(); makeNoise();
         const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 6;
         master = ctx.createGain(); master.gain.value = 0;
         master.connect(comp); comp.connect(ctx.destination);
         startAmbient();
       }
       try { await ctx.resume(); } catch (e) {}
+      if (!enabled) return;
+      /* nouvelle « piste » pour les notes : on peut la couper d'un coup, même si des notes étaient prévues */
+      if (bus) bus.disconnect();
+      bus = ctx.createGain(); bus.connect(master);
       master.gain.cancelScheduledValues(ctx.currentTime);
       master.gain.setTargetAtTime(MASTER_LEVEL, ctx.currentTime, 0.6);   /* fondu d'entrée */
-      document.querySelectorAll('.storm-flash').forEach(sched);
+      jingle(ctx.currentTime + 0.1, 7, 0.05);
+      timers.push(window.setTimeout(tuneLoop, 1200));
+      document.querySelectorAll('.xm-shoot').forEach(sched);
     } else if (ctx) {
       master.gain.cancelScheduledValues(ctx.currentTime);
       master.gain.setTargetAtTime(0, ctx.currentTime, 0.25);              /* fondu de sortie */
-      window.setTimeout(() => { if (!enabled && ctx) ctx.suspend(); }, 1300);
+      const old = bus; bus = null;
+      window.setTimeout(() => {
+        if (old) old.disconnect();
+        if (!enabled && ctx) ctx.suspend();
+      }, 1300);
     }
   }
 
   btn.addEventListener('click', () => setState(waiting ? true : !enabled));
 
-  /* pas de bruit quand l'onglet est caché */
+  /* pas de musique quand l'onglet est caché */
   document.addEventListener('visibilitychange', () => {
     if (!ctx || !enabled) return;
     if (document.hidden) ctx.suspend(); else ctx.resume();
   });
 
-  /* son déjà activé lors d'une visite précédente : il démarre tout seul si le navigateur l'autorise,
+  /* musique déjà activée lors d'une visite précédente : elle démarre toute seule si le navigateur l'autorise,
      sinon au premier geste (règle des navigateurs), et le bouton l'indique en attendant */
   const canAutoplay = () => new Promise(res => {
     let t;
