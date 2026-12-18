@@ -374,13 +374,11 @@ body.noel-theme #brand-splash .splash-renne{
   display:block; width:clamp(170px,46vw,250px); height:auto; aspect-ratio:1;
   border-radius:24%; border:3px solid #F2D78E;
   box-shadow:0 14px 40px #0009,0 0 0 6px #C8302A33,0 0 46px #F2D78E55;
-  opacity:0; transform:scale(.6) rotate(-8deg);
-  animation:xm-renne-in .8s .05s cubic-bezier(.2,1.4,.4,1) forwards,xm-renne-bob 2.2s .9s ease-in-out infinite;
+  animation:xm-renne-bob 2.2s .3s ease-in-out infinite;
 }
-@keyframes xm-renne-in{to{opacity:1;transform:scale(1) rotate(0)}}
 @keyframes xm-renne-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(2deg)}}
 @keyframes xm-float{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
-@media(prefers-reduced-motion:reduce){body.noel-theme #brand-splash::after{animation:none}body.noel-theme #brand-splash .splash-renne{animation:none;opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){body.noel-theme #brand-splash::after{animation:none}body.noel-theme #brand-splash .splash-renne{animation:none}}
 
 
 /* ---------- ciel de Noël : étoiles qui scintillent, nuages de neige, guirlande lumineuse, étoiles filantes ---------- */
