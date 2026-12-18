@@ -492,6 +492,16 @@ body:not(.noel-theme) .xm-sound{display:none}
 .xm-sound.hint{animation:xm-sound-hint 2.6s ease-in-out 3}
 @keyframes xm-sound-hint{0%,100%{box-shadow:0 0 0 0 rgba(242,215,142,0)}50%{box-shadow:0 0 0 7px rgba(242,215,142,.3)}}
 @media(prefers-reduced-motion:reduce){.xm-sound.hint{animation:none}}
+/* ===== Animation de Noël du 25 décembre (version test) : feu d'artifice, traîneau, « Joyeux Noël » ===== */
+.xm-fx-test{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:max(14px,env(safe-area-inset-left,0px));z-index:2;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;font:700 13px/1 system-ui,sans-serif;color:#fff;cursor:pointer;background:rgba(255,255,255,.1);border:1.5px solid #F2D78E;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+@media(min-width:601px){.xm-fx-test{left:max(24px,calc((100vw - 1180px)/2 + 18px))}}
+.xm-fx-test:hover{background:rgba(255,255,255,.2)}
+body:not(.noel-theme) .xm-fx-test{top:auto;bottom:10px;left:auto;right:14px;position:fixed;background:#14324A}
+#xm-fx{position:fixed;inset:0;z-index:10000;background:#06121c;opacity:0;transition:opacity .7s ease;cursor:pointer}
+#xm-fx.on{opacity:1}
+#xm-fx canvas{display:block;width:100%;height:100%}
+#xm-fx .xm-fx-skip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px));padding:8px 14px;border-radius:999px;font:600 13px/1 system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(242,215,142,.7);cursor:pointer}
+#xm-fx .xm-fx-skip:hover{background:rgba(255,255,255,.22)}
 </style>
 </head>
 <body class="noel-theme">
@@ -510,6 +520,7 @@ body:not(.noel-theme) .xm-sound{display:none}
   <div class="app-brand"><strong>La boussole des freins à l’emploi</strong><span>REPÈRES & SOLUTIONS · HAUTE-VIENNE</span></div>
   <div class="app-top-pill">OUTIL PRO</div>
   <button class="xm-sound hint" id="xm-sound" type="button" aria-pressed="false" aria-label="Activer la musique de Noël" title="Activer la musique de Noël">🔕</button>
+  <button class="xm-fx-test" id="xm-fx-test" type="button" title="Voir l’animation prévue pour le 25 décembre">🎆 Tester l’animation</button>
 </header>
 <header class="nav" id="nav" hidden>
   <div class="wrap">
@@ -2401,6 +2412,331 @@ if (
     };
     evs.forEach(ev => window.addEventListener(ev, arm, true));
     canAutoplay().then(ok => { if (ok && enabled && waiting) { disarm(); setState(true, false); } });
+  }
+})();
+</script>
+<script>
+/* =========================================================
+   NOËL — Animation du 25 décembre (version test)
+   Feu d'artifice + Père Noël et ses rennes qui traversent le ciel,
+   puis le bouquet final écrit « Joyeux Noël ».
+   - Se joue à l'ouverture de l'appli le 25 décembre (après l'écran d'ouverture).
+   - Bouton « Tester l'animation » en haut à gauche pour la voir n'importe quand.
+   - Clic, touche Échap ou bouton « Passer » pour l'arrêter.
+   Pour retirer l'animation : supprimer ce bloc <script>, le bouton #xm-fx-test
+   et le bloc CSS « Animation de Noël du 25 décembre ».
+   ========================================================= */
+(() => {
+  const testBtn = document.getElementById('xm-fx-test');
+  const TOTAL = 18.5;          /* durée totale, en secondes */
+  const FINALE = 10.2;         /* départ de la fusée du bouquet final */
+  const COLORS = ['#FFD86B', '#FF5A4A', '#7CF0B0', '#FFFFFF', '#6FC3FF', '#FF9BD2', '#F2D78E'];
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = (arr) => arr[(Math.random() * arr.length) | 0];
+  let playing = false;
+
+  function play() {
+    if (playing) return;
+    playing = true;
+    const ov = document.createElement('div');
+    ov.id = 'xm-fx';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-label', 'Animation de Noël : feu d’artifice et Joyeux Noël');
+    const cv = document.createElement('canvas');
+    cv.setAttribute('aria-hidden', 'true');
+    const skip = document.createElement('button');
+    skip.type = 'button'; skip.className = 'xm-fx-skip'; skip.textContent = 'Passer ✕';
+    ov.append(cv, skip);
+    document.body.appendChild(ov);
+    const ctx = cv.getContext('2d');
+    let W = 0, H = 0, DPR = 1, U = 1, bg = null, text = null;
+    let rockets = [], sparks = [], letters = [], nextLaunch = 0.5, finaleDone = false, t0 = 0, raf = 0, ended = false;
+    const stars = Array.from({length: 90}, () => ({x: Math.random(), y: Math.random() * .72, r: rand(.4, 1.5), p: rand(0, 6.3), s: rand(1, 3)}));
+
+    function resize() {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      U = Math.max(.55, Math.min(1.15, Math.min(W, H * 1.4) / 900));
+      cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+      bg = drawBackground();
+      text = layoutText();
+      if (letters.length) retarget();
+    }
+
+    /* ---------- Décor fixe : ciel, lune, collines enneigées, sapins, maisons ---------- */
+    function drawBackground() {
+      const c = document.createElement('canvas');
+      c.width = cv.width; c.height = cv.height;
+      const g = c.getContext('2d');
+      g.scale(DPR, DPR);
+      const sky = g.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#030b14'); sky.addColorStop(.55, '#0b2b3d'); sky.addColorStop(1, '#17465b');
+      g.fillStyle = sky; g.fillRect(0, 0, W, H);
+      const mx = W * .8, my = H * .16, mr = 34 * U;
+      const halo = g.createRadialGradient(mx, my, mr * .6, mx, my, mr * 4);
+      halo.addColorStop(0, 'rgba(255,240,200,.28)'); halo.addColorStop(1, 'rgba(255,240,200,0)');
+      g.fillStyle = halo; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#FFF4D6'; g.beginPath(); g.arc(mx, my, mr, 0, 7); g.fill();
+      g.fillStyle = 'rgba(214,196,150,.35)';
+      [[-.3, -.2, .22], [.25, .15, .16], [-.05, .4, .12]].forEach(([dx, dy, r]) => { g.beginPath(); g.arc(mx + dx * mr, my + dy * mr, r * mr, 0, 7); g.fill(); });
+      const hill = (base, amp, col, seed) => {
+        g.fillStyle = col; g.beginPath(); g.moveTo(0, H);
+        for (let x = 0; x <= W + 10; x += 10) g.lineTo(x, H - base - Math.sin(x / (180 * U) + seed) * amp - Math.sin(x / (73 * U) + seed * 2) * amp * .35);
+        g.lineTo(W, H); g.fill();
+      };
+      hill(H * .14, 14 * U, '#2c5a70', 1);
+      const tree = (x, y, s) => {
+        g.fillStyle = '#0f3a2e';
+        for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(x, y - s * (1 - i * .28)); g.lineTo(x - s * (.32 + i * .07), y - s * (.45 - i * .2)); g.lineTo(x + s * (.32 + i * .07), y - s * (.45 - i * .2)); g.fill(); }
+        g.fillStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.moveTo(x, y - s); g.lineTo(x - s * .12, y - s * .82); g.lineTo(x + s * .12, y - s * .82); g.fill();
+      };
+      for (let x = 20; x < W; x += rand(50, 120) * U) tree(x, H - H * .12 + rand(-6, 6), rand(38, 62) * U);
+      hill(H * .07, 9 * U, '#dfeef4', 4);
+      const house = (x, s) => {
+        const y = H - H * .065;
+        g.fillStyle = '#3b2a2a'; g.fillRect(x, y - s * .6, s, s * .6);
+        g.fillStyle = '#f4fbff'; g.beginPath(); g.moveTo(x - s * .12, y - s * .58); g.lineTo(x + s * .5, y - s * 1.05); g.lineTo(x + s * 1.12, y - s * .58); g.fill();
+        g.fillStyle = '#FFCB5C'; g.shadowColor = '#FFCB5C'; g.shadowBlur = 10 * U;
+        g.fillRect(x + s * .16, y - s * .42, s * .22, s * .18); g.fillRect(x + s * .6, y - s * .42, s * .22, s * .18);
+        g.shadowBlur = 0;
+      };
+      for (let x = W * .06; x < W - 60 * U; x += rand(170, 300) * U) house(x, rand(40, 54) * U);
+      return c;
+    }
+
+    /* ---------- Texte final : points cibles échantillonnés dans « Joyeux Noël » ---------- */
+    function layoutText() {
+      const twoLines = W / H < 1.05;
+      const lines = twoLines ? ['Joyeux', 'Noël'] : ['Joyeux Noël'];
+      const c = document.createElement('canvas');
+      c.width = Math.ceil(W); c.height = Math.ceil(H);
+      const g = c.getContext('2d');
+      let size = twoLines ? Math.min(W * .27, H * .17) : Math.min(W * .15, H * .26);
+      const font = (s) => `800 ${s}px "Trebuchet MS", system-ui, sans-serif`;
+      g.font = font(size);
+      const widest = Math.max(...lines.map((l) => g.measureText(l).width));
+      if (widest > W * .9) { size *= W * .9 / widest; g.font = font(size); }
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
+      const cy = H * (twoLines ? .36 : .38), lh = size * 1.08;
+      lines.forEach((l, i) => g.fillText(l, W / 2, cy + (i - (lines.length - 1) / 2) * lh));
+      const data = g.getImageData(0, 0, c.width, c.height).data;
+      const gap = Math.max(3, Math.round(size / 26));
+      const pts = [];
+      for (let y = 0; y < c.height; y += gap) for (let x = 0; x < c.width; x += gap) if (data[(y * c.width + x) * 4 + 3] > 140) pts.push([x, y]);
+      return {pts, lines, size, cy, lh, font: font(size), cx: W / 2, top: cy - lh * lines.length / 2};
+    }
+    function retarget() {
+      const pts = text.pts;
+      letters.forEach((p, i) => { const q = pts[i % pts.length]; p.tx = q[0]; p.ty = q[1]; });
+    }
+
+    /* ---------- Feu d'artifice ---------- */
+    function launch(x, yTop, big) {
+      rockets.push({x, y: H * .9, vx: rand(-20, 20) * U, vy: -Math.sqrt(2 * 520 * U * (H * .9 - yTop)), color: big ? '#FFD86B' : pick(COLORS), big});
+    }
+    function burst(x, y, color, n) {
+      const c2 = Math.random() < .4 ? pick(COLORS) : color;
+      const shape = Math.random();
+      for (let i = 0; i < n; i++) {
+        const a = Math.PI * 2 * i / n + rand(-.05, .05);
+        let sp = rand(.55, 1) * 230 * U;
+        if (shape < .25) sp = 230 * U * (.85 + .15 * Math.sin(a * 5));          /* fleur à 5 pétales */
+        sparks.push({x, y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, decay: rand(.4, .6), color: i % 3 ? color : c2, size: rand(2, 3.2) * U, tw: Math.random() < .3});
+      }
+    }
+    function trail(x, y, color) {
+      sparks.push({x, y, px: x, py: y, vx: rand(-15, 15) * U, vy: rand(5, 40) * U, life: .8, decay: rand(1.2, 2), color, size: rand(1, 1.8) * U, tw: true});
+    }
+
+    /* ---------- Le Père Noël, son traîneau et ses rennes (dessin vers la gauche) ---------- */
+    function reindeer(g, x, y, ph, dark, nose) {
+      g.save(); g.translate(x, y + Math.sin(ph) * 2.2);
+      const body = dark ? '#6b4423' : '#8b5a2b', light = dark ? '#a27a4f' : '#c9975e';
+      g.lineCap = 'round';
+      const leg = (lx, a) => { g.strokeStyle = body; g.lineWidth = 3.4; g.beginPath(); g.moveTo(lx, 5); const kx = lx + Math.sin(a) * 9, ky = 13; g.lineTo(kx, ky); g.lineTo(kx + Math.sin(a * 1.4 - .4) * 7, ky + 8); g.stroke(); };
+      leg(-13, Math.sin(ph) * .9 - .5); leg(14, -Math.sin(ph) * .9 + .3);
+      g.fillStyle = body; g.beginPath(); g.ellipse(0, 0, 22, 10, 0, 0, 7); g.fill();
+      g.fillStyle = light; g.beginPath(); g.ellipse(1, 4.5, 15, 4.5, 0, 0, 7); g.fill();
+      g.fillStyle = '#fff'; g.beginPath(); g.ellipse(22, -4, 4, 3, -.5, 0, 7); g.fill();
+      leg(-9, Math.sin(ph + .6) * .9 - .5); leg(18, -Math.sin(ph + .6) * .9 + .3);
+      g.fillStyle = body; g.beginPath(); g.moveTo(-12, -6); g.lineTo(-24, -20); g.lineTo(-30, -15); g.lineTo(-20, 2); g.fill();
+      g.beginPath(); g.ellipse(-31, -20, 8.5, 6, -.25, 0, 7); g.fill();
+      g.beginPath(); g.ellipse(-38, -17, 5, 4, 0, 0, 7); g.fill();
+      g.strokeStyle = '#e3c08a'; g.lineWidth = 2.2;
+      g.beginPath(); g.moveTo(-28, -25); g.lineTo(-24, -38); g.lineTo(-18, -44); g.moveTo(-24, -38); g.lineTo(-31, -43); g.moveTo(-25, -33); g.lineTo(-19, -34);
+      g.moveTo(-33, -25); g.lineTo(-35, -36); g.lineTo(-40, -42); g.moveTo(-35, -36); g.lineTo(-30, -41); g.stroke();
+      g.fillStyle = '#5a3a1c'; g.beginPath(); g.ellipse(-24, -24, 4, 2, .6, 0, 7); g.fill();
+      g.fillStyle = '#111'; g.beginPath(); g.arc(-33, -22, 1.4, 0, 7); g.fill();
+      g.strokeStyle = '#c8302a'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(-18, -9); g.lineTo(-24, 0); g.stroke();
+      g.fillStyle = '#F2D78E'; g.beginPath(); g.arc(-22, 2, 2.6, 0, 7); g.fill();
+      if (nose) {
+        const r = g.createRadialGradient(-43, -17, 0, -43, -17, 14);
+        r.addColorStop(0, 'rgba(255,80,60,.9)'); r.addColorStop(1, 'rgba(255,80,60,0)');
+        g.fillStyle = r; g.beginPath(); g.arc(-43, -17, 14, 0, 7); g.fill();
+        g.fillStyle = '#ff2b1c'; g.beginPath(); g.arc(-43, -17, 3.4, 0, 7); g.fill();
+      } else { g.fillStyle = '#2a1a0c'; g.beginPath(); g.arc(-42.5, -17, 2, 0, 7); g.fill(); }
+      g.restore();
+    }
+    function sleigh(g, x, y, t) {
+      g.save(); g.translate(x, y);
+      g.strokeStyle = '#F2D78E'; g.lineWidth = 3; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(-14, 8); g.quadraticCurveTo(-20, 26, -2, 26); g.lineTo(96, 26); g.quadraticCurveTo(106, 26, 104, 18); g.stroke();
+      g.beginPath(); g.moveTo(12, 18); g.lineTo(12, 26); g.moveTo(78, 18); g.lineTo(78, 26); g.stroke();
+      g.fillStyle = '#3d7a43'; g.fillRect(56, -26, 16, 14);
+      g.fillStyle = '#2f6fb0'; g.fillRect(66, -32, 14, 18);
+      g.fillStyle = '#F2D78E'; g.fillRect(62, -26, 3, 14); g.fillRect(71, -32, 3, 18);
+      g.fillStyle = '#a5743f'; g.beginPath(); g.ellipse(76, -18, 15, 17, .2, 0, 7); g.fill();
+      g.fillStyle = '#c8302a'; g.beginPath(); g.arc(36, -18, 14, 0, 7); g.fill();
+      g.fillStyle = '#222'; g.fillRect(23, -12, 26, 4);
+      g.fillStyle = '#F2D78E'; g.fillRect(33, -12.5, 6, 5);
+      g.fillStyle = '#f2c9a0'; g.beginPath(); g.arc(32, -38, 7.5, 0, 7); g.fill();
+      g.fillStyle = '#fff'; g.beginPath(); g.moveTo(24, -38); g.quadraticCurveTo(22, -22, 32, -20); g.quadraticCurveTo(40, -24, 38, -36); g.quadraticCurveTo(31, -32, 24, -38); g.fill();
+      g.fillStyle = '#c8302a'; g.beginPath(); g.moveTo(24, -42); g.quadraticCurveTo(30, -60, 46, -52); g.lineTo(40, -42); g.fill();
+      g.fillStyle = '#fff'; g.fillRect(23, -44, 18, 4); g.beginPath(); g.arc(47, -51, 3.4, 0, 7); g.fill();
+      const wave = Math.sin(t * 7) * .35;
+      g.strokeStyle = '#c8302a'; g.lineWidth = 6; g.beginPath(); g.moveTo(28, -26); g.lineTo(28 - 10 * Math.cos(-1.9 + wave), -26 + 18 * Math.sin(-1.9 + wave)); g.stroke();
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(28 - 10 * Math.cos(-1.9 + wave) - 1, -26 + 18 * Math.sin(-1.9 + wave) - 3, 3.5, 0, 7); g.fill();
+      g.fillStyle = '#b3241f'; g.beginPath(); g.moveTo(0, -8); g.quadraticCurveTo(-6, 18, 10, 18); g.lineTo(88, 18); g.quadraticCurveTo(100, 6, 96, -20); g.quadraticCurveTo(92, -6, 80, -4); g.lineTo(16, -4); g.quadraticCurveTo(8, -14, 0, -8); g.fill();
+      g.strokeStyle = '#F2D78E'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(2, -6); g.quadraticCurveTo(-3, 15, 11, 14); g.lineTo(86, 14); g.stroke();
+      g.restore();
+    }
+    function team(g, t) {
+      const st = 2.6, dur = 6.6, k = (t - st) / dur;
+      if (k < 0 || k > 1) return null;
+      const s = U * 1.15;
+      const x = W + 180 * s - k * (W + 560 * s);
+      const y = H * .30 - k * H * .07 + Math.sin(k * Math.PI * 2) * H * .03;
+      g.save(); g.translate(x, y); g.scale(s, s);
+      g.rotate(-.06 + Math.cos(k * Math.PI * 2) * .05);
+      const ph = t * 13;
+      g.strokeStyle = 'rgba(242,215,142,.9)'; g.lineWidth = 1.6;
+      g.beginPath(); g.moveTo(108, -6); g.lineTo(-208, 0); g.moveTo(108, -6); g.lineTo(-138, -8); g.stroke();
+      reindeer(g, -150, -10, ph + 1.2, true, false); reindeer(g, -80, -10, ph + 2.4, true, false);
+      reindeer(g, -220, 0, ph, false, true); reindeer(g, -140, 2, ph + .6, false, false); reindeer(g, -70, 2, ph + 1.8, false, false);
+      sleigh(g, 110, -12, t);
+      g.restore();
+      return {x: x + 220 * s, y: y + 10 * s};
+    }
+
+    /* ---------- Boucle d'animation ---------- */
+    function frame(now) {
+      if (ended) return;
+      if (!t0) t0 = now;
+      const t = (now - t0) / 1000;
+      const dt = Math.min(.05, (now - (frame.last || now)) / 1000); frame.last = now;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(bg, 0, 0, W, H);
+      for (const s of stars) { ctx.globalAlpha = .45 + .45 * Math.sin(t * s.s + s.p); ctx.fillStyle = '#fff'; ctx.fillRect(s.x * W, s.y * H, s.r * U * 1.4, s.r * U * 1.4); }
+      ctx.globalAlpha = 1;
+
+      if (t < FINALE - .4 && t >= nextLaunch) {
+        launch(rand(W * .08, W * .92), rand(H * .12, H * .48), false);
+        if (Math.random() < .35) launch(rand(W * .08, W * .92), rand(H * .12, H * .48), false);
+        nextLaunch = t + rand(.35, .8);
+      }
+      if (t >= FINALE && !finaleDone) { finaleDone = true; launch(W / 2, H * .38, true); }
+      if (t > FINALE + 2.6 && t < TOTAL - 3.4 && t >= nextLaunch) {
+        launch(Math.random() < .5 ? rand(W * .05, W * .22) : rand(W * .78, W * .95), rand(H * .55, H * .7), false);
+        nextLaunch = t + rand(.6, 1.1);
+      }
+
+      const pos = team(ctx, t);
+      if (pos) for (let i = 0; i < 3; i++) trail(pos.x + rand(-6, 6), pos.y + rand(-6, 6), Math.random() < .5 ? '#FFD86B' : '#fff');
+
+      ctx.globalCompositeOperation = 'lighter';
+      const G = 520 * U;
+      rockets = rockets.filter((r) => {
+        r.vy += G * dt; r.x += r.vx * dt; r.y += r.vy * dt;
+        trail(r.x, r.y + 4, '#ffd9a0');
+        ctx.fillStyle = '#fff'; ctx.fillRect(r.x - 1.5, r.y - 1.5, 3, 3);
+        if (r.vy >= -30 * U) {
+          if (r.big) bigBurst(r.x, r.y); else burst(r.x, r.y, r.color, (60 + Math.random() * 50) | 0);
+          return false;
+        }
+        return true;
+      });
+      ctx.lineCap = 'round';
+      sparks = sparks.filter((p) => {
+        p.px = p.x; p.py = p.y;
+        p.vx *= .985; p.vy = p.vy * .985 + G * .22 * dt;
+        p.x += p.vx * dt; p.y += p.vy * dt; p.life -= p.decay * dt;
+        if (p.life <= 0) return false;
+        ctx.globalAlpha = p.tw ? p.life * (.5 + .5 * Math.sin(t * 40 + p.x)) : p.life;
+        ctx.strokeStyle = p.color; ctx.lineWidth = p.size;
+        ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
+        return true;
+      });
+
+      if (letters.length) drawLetters(t);
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+      if (t >= TOTAL) close();
+      else raf = requestAnimationFrame(frame);
+    }
+    function bigBurst(x, y) {
+      burst(x, y, '#FFD86B', 140);
+      const pts = text.pts, now = performance.now();
+      letters = pts.map((q, i) => {
+        const a = rand(0, Math.PI * 2), r = rand(.15, .5) * Math.min(W, H);
+        return {sx: x, sy: y, cx: x + Math.cos(a) * r, cy: y + Math.sin(a) * r, tx: q[0], ty: q[1], d: rand(1.1, 1.8), c: (i * 7) % 10 < 7 ? '#FFD86B' : (i % 2 ? '#FF6A55' : '#FFFFFF'), ph: rand(0, 6.3), vy: 0, vx: rand(-20, 20)};
+      });
+      letters.t = (now - t0) / 1000;
+    }
+    function drawLetters(t) {
+      const lt = t - letters.t, fall = t - (TOTAL - 3.2);
+      const sz = Math.max(1.6, text.size / 34);
+      if (lt > 1.2) {     /* lueur douce sous les points, pour que le texte se lise bien */
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = Math.min(.5, (lt - 1.2) * .5) * (fall > 0 ? Math.max(0, 1 - fall * 1.2) : 1);
+        ctx.font = text.font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.shadowColor = '#FFB84D'; ctx.shadowBlur = 28 * U; ctx.fillStyle = '#FFE7A8';
+        text.lines.forEach((l, i) => ctx.fillText(l, text.cx, text.cy + (i - (text.lines.length - 1) / 2) * text.lh));
+        ctx.shadowBlur = 0;
+        ctx.globalCompositeOperation = 'lighter';
+      }
+      for (const p of letters) {
+        let x, y, a = 1;
+        const k = Math.min(1, lt / p.d);
+        if (k < 1) {
+          const e = 1 - Math.pow(1 - k, 3), u = 1 - e;
+          x = u * u * p.sx + 2 * u * e * p.cx + e * e * p.tx; y = u * u * p.sy + 2 * u * e * p.cy + e * e * p.ty;
+        } else { x = p.tx; y = p.ty; }
+        if (fall > 0) {
+          const f = Math.max(0, fall - (p.tx / W) * .6);
+          x += p.vx * f; y += 160 * U * f * f; a = Math.max(0, 1 - f * .9);
+        }
+        ctx.globalAlpha = a * (k < 1 ? .9 : .7 + .3 * Math.sin(t * 5 + p.ph));
+        ctx.fillStyle = p.c; ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
+      }
+    }
+
+    function close() {
+      if (ended) return;
+      ended = true; cancelAnimationFrame(raf);
+      ov.classList.remove('on');
+      window.removeEventListener('resize', resize);
+      document.removeEventListener('keydown', onKey);
+      window.setTimeout(() => { ov.remove(); playing = false; if (testBtn) testBtn.focus({preventScroll: true}); }, 700);
+    }
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    ov.addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', resize);
+    resize();
+    requestAnimationFrame(() => ov.classList.add('on'));
+    raf = requestAnimationFrame(frame);
+    skip.focus({preventScroll: true});
+  }
+
+  if (testBtn) testBtn.addEventListener('click', play);
+  window.boussoleNoelAnimation = play;
+
+  /* Le 25 décembre (ou avec ?noel=1 dans l'adresse) : lecture automatique après l'écran d'ouverture */
+  const d = new Date();
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (((d.getMonth() === 11 && d.getDate() === 25) && !reduce) || /[?&]noel=1\b/.test(location.search)) {
+    const wait = () => document.getElementById('brand-splash') ? window.setTimeout(wait, 200) : window.setTimeout(play, 300);
+    wait();
   }
 })();
 </script>
