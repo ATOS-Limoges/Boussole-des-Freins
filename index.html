@@ -454,6 +454,8 @@ body:not(.noel-theme) #xm-renne{display:none}
 #xm-renne .rn-scarf-tail{animation:rn-flutter .5s ease-in-out infinite alternate}
 #xm-renne .rn-bell{animation:rn-swing .42s ease-in-out infinite alternate}
 #xm-renne .rn-tail{animation:rn-wag .9s ease-in-out infinite alternate}
+#xm-renne .rn-pompom{animation:rn-flutter .42s ease-in-out infinite alternate}
+#xm-renne.stop .rn-pompom{animation-duration:.9s}
 @keyframes rn-step{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
 @keyframes rn-bob{from{transform:translateY(0)}to{transform:translateY(-1.6px)}}
 @keyframes rn-nod{from{transform:rotate(0)}to{transform:rotate(-4deg)}}
@@ -464,14 +466,14 @@ body:not(.noel-theme) #xm-renne{display:none}
 #xm-renne .rn-head,#xm-renne .rn-tilt{transition:transform .55s ease-in-out}
 #xm-renne .leg{transition:transform .3s}
 #xm-renne.stop .leg,#xm-renne.stop .rn-bob{animation:none}
-#xm-renne.graze .rn-tilt{transform:rotate(7deg)}
-#xm-renne.graze .rn-head{transform:rotate(80deg)}
-#xm-renne.graze .rn-head-in{animation:rn-nibble .32s ease-in-out infinite alternate}
+#xm-renne.graze .rn-tilt{transform:rotate(5deg)}
+#xm-renne.graze .rn-head{transform:rotate(62deg)}
+#xm-renne.graze .rn-head-in{transform-origin:86px 42px!important;animation:rn-nibble .32s ease-in-out infinite alternate}
 #xm-renne.graze .rn-bell{animation:none;transform:rotate(-60deg)}
 #xm-renne.bell .rn-head{transform:rotate(-9deg)}
 #xm-renne.bell .rn-head-in{animation:rn-shake .16s ease-in-out infinite alternate}
 #xm-renne.bell .rn-bell{animation:rn-swing .16s ease-in-out infinite alternate}
-@keyframes rn-nibble{from{transform:rotate(0)}to{transform:rotate(-5deg)}}
+@keyframes rn-nibble{from{transform:rotate(-30deg)}to{transform:rotate(-36deg)}}
 @keyframes rn-shake{from{transform:rotate(-7deg)}to{transform:rotate(6deg)}}
 /* bulle « Joyeux Noël ! » (hors du dessin, pour que le texte ne soit pas inversé) */
 #xm-renne .rn-say{position:absolute;bottom:100%;right:-10px;margin-bottom:2px;padding:3px 9px;border-radius:12px;background:#FFF7E3;color:#14324A;border:1.5px solid #C8302A;font:700 13px/1.2 var(--body);white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
@@ -1912,26 +1914,71 @@ if (
 
 </script>
 <canvas id="xm-snow" aria-hidden="true"></canvas>
-<div id="xm-renne" aria-hidden="true" hidden><div class="rn-flip"><svg viewBox="0 0 120 102" aria-hidden="true">
-<g class="leg l-b" style="transform-origin:30.5px 66px"><rect x="28" y="62" width="5" height="34" rx="2.5" fill="#6A3F26"/><rect x="27.5" y="94" width="6" height="7" rx="1.6" fill="#33200F"/></g>
-<g class="leg l-d" style="transform-origin:66.5px 66px"><rect x="64" y="62" width="5" height="34" rx="2.5" fill="#6A3F26"/><rect x="63.5" y="94" width="6" height="7" rx="1.6" fill="#33200F"/></g>
-<g class="leg l-a" style="transform-origin:36.5px 66px"><rect x="34" y="62" width="5" height="34" rx="2.5" fill="#83512F"/><rect x="33.5" y="94" width="6" height="7" rx="1.6" fill="#3B2416"/></g>
-<g class="leg l-c" style="transform-origin:72.5px 66px"><rect x="70" y="62" width="5" height="34" rx="2.5" fill="#83512F"/><rect x="69.5" y="94" width="6" height="7" rx="1.6" fill="#3B2416"/></g>
-<g class="rn-tilt" style="transform-origin:30px 64px"><g class="rn-bob">
-<ellipse class="rn-tail" style="transform-origin:27px 55px" cx="24" cy="53" rx="5.5" ry="4" fill="#F4E9DA" transform="rotate(-20 24 53)"/>
-<ellipse cx="52" cy="60" rx="29" ry="14" fill="#8A5636"/>
-<ellipse cx="55" cy="66.5" rx="19" ry="6.5" fill="#C9976A" opacity=".75"/>
-<g class="rn-head" style="transform-origin:72px 58px"><g class="rn-head-in" style="transform-origin:72px 58px">
-<path d="M64 61 Q68 40 84 32 L93 39 Q80 46 80 62 Z" fill="#8A5636"/>
-<g fill="none" stroke="#D8B27A" stroke-width="2.6" stroke-linecap="round"><path d="M87 25 Q84 14 77 9 M84 16 L77 16 M81 11 L82 4"/><path d="M91 24 Q93 13 99 7 M93 15 L99 15 M96 10 L95 3"/></g>
-<ellipse cx="83" cy="27" rx="5.6" ry="2.5" fill="#7A4A2E" transform="rotate(-28 83 27)"/><ellipse cx="83.5" cy="27" rx="3.4" ry="1.2" fill="#E2B488" transform="rotate(-28 83.5 27)"/>
-<ellipse cx="92" cy="32" rx="11" ry="8.5" fill="#8A5636" transform="rotate(15 92 32)"/>
-<ellipse cx="102" cy="37" rx="6.6" ry="5" fill="#C9976A"/>
-<ellipse cx="107.4" cy="35.8" rx="2.6" ry="2.1" fill="#3B2416"/>
-<circle cx="93" cy="29.5" r="1.8" fill="#1B120C"/><circle cx="93.6" cy="28.9" r=".6" fill="#fff"/>
-<path d="M70 41 Q77 44 85 47 L84.5 52.5 Q77 49.5 69.5 46.5 Z" fill="#C8302A"/>
-<g class="rn-scarf-tail" style="transform-origin:83px 51px"><path d="M81 51 L77 66 L82.5 67 L85.5 52 Z" fill="#A8231C"/><path d="M79.4 58 L84 59 M78.4 62.4 L83 63.4" stroke="#fff" stroke-width="1.3"/></g>
-<g class="rn-bell" style="transform-origin:76px 48.5px"><path d="M76 48.5 V51.4" stroke="#7A5A14" stroke-width="1"/><circle cx="76" cy="54.6" r="3.4" fill="#E8B83E" stroke="#A57C16" stroke-width=".9"/><path d="M73.9 55.2 H78.1" stroke="#8A6512" stroke-width=".9"/><circle cx="75" cy="53.4" r=".9" fill="#FFF2C4"/></g>
+<div id="xm-renne" aria-hidden="true" hidden><div class="rn-flip"><svg viewBox="0 -6 120 118" aria-hidden="true">
+<defs>
+<radialGradient id="rnFur" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#D08A4A"/><stop offset="1" stop-color="#A9622C"/></radialGradient>
+<radialGradient id="rnNose" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF6A55"/><stop offset=".6" stop-color="#E3261E"/><stop offset="1" stop-color="#B3150F"/></radialGradient>
+<linearGradient id="rnNeck" gradientUnits="userSpaceOnUse" x1="0" y1="46" x2="0" y2="74"><stop offset=".55" stop-color="#B06A32"/><stop offset="1" stop-color="#B06A32" stop-opacity="0"/></linearGradient>
+<linearGradient id="rnScarf" gradientUnits="userSpaceOnUse" x1="60.5" y1="0" x2="79.5" y2="0"><stop offset="0" stop-color="#A81E1E"/><stop offset=".2" stop-color="#D42A2A"/><stop offset=".8" stop-color="#E03434"/><stop offset="1" stop-color="#A81E1E"/></linearGradient>
+</defs>
+<g class="leg l-b" style="transform-origin:37px 80px"><rect x="33.5" y="76" width="7" height="24" rx="3.5" fill="#8A4E24"/><rect x="33" y="97" width="8" height="7" rx="3" fill="#4A2A14"/></g>
+<g class="leg l-d" style="transform-origin:59px 80px"><rect x="55.5" y="76" width="7" height="24" rx="3.5" fill="#8A4E24"/><rect x="55" y="97" width="8" height="7" rx="3" fill="#4A2A14"/></g>
+<g class="leg l-a" style="transform-origin:43px 80px"><rect x="39.5" y="76" width="7" height="24" rx="3.5" fill="#B06A32"/><path d="M40.5 92 h5" stroke="#F3DDB8" stroke-width="2" stroke-linecap="round"/><rect x="39" y="97" width="8" height="7" rx="3" fill="#5A3318"/></g>
+<g class="leg l-c" style="transform-origin:65px 80px"><rect x="61.5" y="76" width="7" height="24" rx="3.5" fill="#B06A32"/><path d="M62.5 92 h5" stroke="#F3DDB8" stroke-width="2" stroke-linecap="round"/><rect x="61" y="97" width="8" height="7" rx="3" fill="#5A3318"/></g>
+<g class="rn-tilt" style="transform-origin:40px 78px"><g class="rn-bob">
+<g class="rn-tail" style="transform-origin:28px 68px"><ellipse cx="24" cy="65" rx="6" ry="5" fill="#B06A32" transform="rotate(-25 24 65)"/><ellipse cx="22.5" cy="64" rx="4" ry="3.4" fill="#FFF6E6" transform="rotate(-25 22.5 64)"/></g>
+<ellipse cx="50" cy="72" rx="25" ry="15" fill="url(#rnFur)"/>
+<ellipse cx="54" cy="80" rx="16" ry="6" fill="#F3DDB8" opacity=".9"/>
+<g class="rn-head" style="transform-origin:66px 66px"><g class="rn-head-in" style="transform-origin:66px 66px">
+<path d="M58 72 Q60 52 72 46 L82 52 Q73 58 74 72 Q66 75 58 72 Z" fill="url(#rnNeck)"/>
+<!-- bois -->
+<g fill="none" stroke="#9A5A26" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M69 24 Q60 18 59 6 M62 15 Q55 14 52 9 M60 10 Q64 5 66 1"/>
+<path d="M90 22 Q99 15 99 4 M97 13 Q104 12 107 7 M99 8 Q96 3 93 0"/>
+</g>
+<g fill="none" stroke="#C98A4E" stroke-width="1.6" stroke-linecap="round" opacity=".8">
+<path d="M68 23 Q60.5 17.5 59.6 8"/><path d="M90.5 21 Q98 15 98.4 6"/>
+</g>
+<!-- oreille arrière -->
+<path d="M70 30 Q58 24 52 27 Q58 36 70 36 Z" fill="#9A5A26"/>
+<!-- tête -->
+<ellipse cx="82" cy="40" rx="19" ry="17" fill="url(#rnFur)"/>
+<!-- oreille avant -->
+<path d="M96 30 Q108 22 114 25 Q108 35 97 36 Z" fill="#B06A32"/><path d="M98 31 Q107 26 111 27 Q106 33 99 34 Z" fill="#F6C9A6"/>
+<!-- touffe -->
+<path d="M76 25 Q80 30 84 24 Q86 30 90 26" fill="#C98A4E" stroke="#9A5A26" stroke-width=".8"/>
+<!-- museau -->
+<ellipse cx="92" cy="49" rx="12" ry="8.5" fill="#F3DDB8"/>
+<!-- yeux -->
+<ellipse cx="82" cy="38" rx="5" ry="6" fill="#fff"/><ellipse cx="83" cy="39" rx="3.7" ry="4.6" fill="#5A3218"/><circle cx="83.3" cy="39.4" r="2.3" fill="#1B110A"/><circle cx="84.6" cy="37" r="1.4" fill="#fff"/><circle cx="82.2" cy="41.4" r=".7" fill="#fff"/>
+<ellipse cx="94.5" cy="37.5" rx="4.3" ry="5.6" fill="#fff"/><ellipse cx="95.4" cy="38.5" rx="3.2" ry="4.3" fill="#5A3218"/><circle cx="95.7" cy="38.9" r="2" fill="#1B110A"/><circle cx="96.9" cy="36.6" r="1.25" fill="#fff"/><circle cx="94.8" cy="40.8" r=".6" fill="#fff"/>
+<path d="M78.5 30.5 Q82 28.6 85.5 30" fill="none" stroke="#5A3218" stroke-width="1.2" stroke-linecap="round"/><path d="M92 29.8 Q95 28.4 98 29.8" fill="none" stroke="#5A3218" stroke-width="1.2" stroke-linecap="round"/>
+<!-- joues -->
+<ellipse cx="78" cy="47" rx="3.6" ry="2.4" fill="#F28A7A" opacity=".55"/><ellipse cx="100.5" cy="46" rx="2.6" ry="2" fill="#F28A7A" opacity=".5"/>
+<!-- sourire -->
+<path d="M87 51 Q93 58.5 100 51.5 Q93 54 87 51 Z" fill="#7A2A1E"/><path d="M90.5 54 Q93.5 56.6 96.5 54.4 Q93.5 53.6 90.5 54 Z" fill="#F07C78"/>
+<!-- nez -->
+<ellipse cx="102" cy="45" rx="5.6" ry="4.8" fill="url(#rnNose)"/><ellipse cx="100.4" cy="43.3" rx="1.8" ry="1.1" fill="#fff" opacity=".85"/>
+<!-- bonnet -->
+<g class="rn-hat">
+<path d="M70 27 Q74 10 88 12 Q94 13 95 25 Z" fill="#D42A2A"/>
+<path d="M74 18 Q66 8 56 14 Q60 16 62 22 Z" fill="#D42A2A"/>
+<path d="M75 17 Q70 12 63 14" fill="none" stroke="#A81E1E" stroke-width="1.2"/>
+<path d="M67 29 Q81 20 97 26 Q98 30 96 31 Q81 25 68 33 Q66 31 67 29 Z" fill="#FFFFFF" stroke="#E6E2DA" stroke-width=".8"/>
+<g class="rn-pompom" style="transform-origin:60px 17px"><circle cx="55" cy="19" r="5.2" fill="#fff" stroke="#E6E2DA" stroke-width=".8"/></g>
+</g>
+<!-- écharpe : col enroulé autour du cou, noeud devant, deux pans -->
+<path d="M 62.1 52 Q 70 56.4 78.1 55.4 Q 79.7 58.2 77.9 61.4 Q 69.5 63.2 61.1 57.6 Q 60.1 54.6 62.1 52 Z" fill="url(#rnScarf)"/>
+<path d="M 61.7 54.8 Q 69.8 59.6 78.9 58.4" fill="none" stroke="#9E1A1A" stroke-width=".6" opacity=".55"/>
+<g fill="#fff"><circle cx="65.5" cy="55.8" r=".7"/><circle cx="70.1" cy="57.8" r=".7"/><circle cx="74.7" cy="58.1" r=".7"/></g>
+<g class="rn-scarf-tail" style="transform-origin:77px 59.8px">
+<path d="M 78.1 59.8 L 81.1 71.3 L 77.1 72.4 L 75.7 60.4 Z" fill="#B81F1F"/>
+<path d="M 75.9 60 L 74.7 74.2 L 70.7 73.6 L 73.5 59.4 Z" fill="#D42A2A"/>
+<path d="M 71.3 69.4 L 75.1 70" stroke="#fff" stroke-width=".9"/>
+<path d="M 70.9 73.8 l -0.3 2.2 M 72.3 74 l -0.1 2.2 M 73.7 74.2 l 0.1 2.2 M 77.4 72.4 l 0.4 2 M 78.9 72 l 0.5 2 M 80.3 71.6 l 0.6 1.9" stroke="#C02222" stroke-width="1" stroke-linecap="round"/>
+<ellipse cx="76.8" cy="59.9" rx="2.6" ry="2.2" fill="#C42424"/><path d="M 75.3 59.2 Q 76.8 58.2 78.3 59.2" fill="none" stroke="#E86060" stroke-width=".6"/>
+</g>
+<g class="rn-bell" style="transform-origin:69px 60px"><path d="M 69 60 V 61.6" stroke="#7A5A14" stroke-width=".8"/><circle cx="69" cy="64" r="2.6" fill="#E8B83E" stroke="#A57C16" stroke-width=".7"/><path d="M 67.4 64.5 H 70.6" stroke="#8A6512" stroke-width=".7"/><circle cx="68.3" cy="63.1" r=".7" fill="#FFF2C4"/></g>
 </g></g>
 </g></g>
 </svg></div><span class="rn-say">Joyeux Noël !</span></div>
