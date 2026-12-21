@@ -909,8 +909,8 @@ const FREINS = [
       presentation:"Les espaces France Services accueillent le public pour l'aider dans ses démarches administratives, avec du matériel à disposition.",
       propose:["Ordinateur, imprimante, scanner","Aide à la création d'espaces en ligne"],
       eligibilite:["Tout public"],
-      acces:"Accueil libre ou sur rendez-vous. Adresses, téléphones et horaires des 27 espaces : fiche « France Services » de l'onglet Démarches administratives.",
-      contact:{structure:"Espaces France Services de Haute-Vienne", adresse:"", tel:"", mail:"", horaires:"", site:"https://www.france-services.gouv.fr"} },
+      acces:"Accueil libre ou sur rendez-vous selon l'espace : adresses, téléphones et horaires des 27 espaces dans l'annuaire ci-contre.",
+      contact:{structure:"Espaces France Services de Haute-Vienne (annuaire ci-contre)", adresse:"", tel:"", mail:"", horaires:"", site:"https://www.france-services.gouv.fr"} },
     { id:"carte-numerique", nom:"Carte des acteurs de l'inclusion numérique", type:"Information",
    resume:"Carte en ligne des lieux d'accompagnement au numérique en Haute-Vienne.",
    presentation:"Réalisée par Limoges Métropole et le Département, elle référence les structures de formation et d'accompagnement au numérique. Une version papier existe.",
@@ -924,10 +924,10 @@ const FREINS = [
    solutions:[
     { id:"france-services", nom:"France Services", type:"Accompagnement",
       resume:"Un guichet unique pour les démarches CAF, CPAM, France Travail, impôts, retraite, titres.",
-      presentation:"Les agents France Services aident à comprendre et réaliser les démarches auprès des principaux organismes publics.",
-      propose:["Aide aux démarches en ligne et papier","Mise en relation avec les organismes partenaires"],
-      eligibilite:["Tout public"],
-      acces:"Accueil libre ou sur rendez-vous.",
+      presentation:"France Services est un guichet de proximité de l'État : dans un même lieu, des agents formés aident à faire les démarches de 11 partenaires nationaux (France Travail, CAF, Assurance maladie, Assurance retraite, MSA, Finances publiques, ministères de l'Intérieur et de la Justice, La Poste, Agirc-Arrco, Chèque énergie). Il y a 27 espaces en Haute-Vienne, dont un bus itinérant. Pour un CIP, c'est le relais quand la personne bloque sur une démarche en ligne, un dossier ou un courrier.",
+      propose:["Information et aide aux démarches : RSA et prime d'activité, inscription et actualisation France Travail, carte Vitale et complémentaire santé solidaire, retraite, impôts, permis et carte grise, papiers d'identité","Accompagnement pas à pas sur les sites en ligne et création des comptes (France Connect, ameli, caf.fr, impots.gouv…)","Aide à la compréhension d'un courrier ou d'un dossier et mise en relation directe avec l'organisme concerné","Accès libre à un ordinateur, une imprimante et un scanner","Agents formés, en lien avec les conseillers numériques du territoire"],
+      eligibilite:["Tout public, sans condition","Service gratuit"],
+      acces:"Accueil libre ou sur rendez-vous selon l'espace (annuaire ci-contre). Venir avec ses identifiants et les pièces utiles : appeler avant si besoin.",
       contact:{structure:"Espaces France Services de Haute-Vienne (annuaire ci-contre)", adresse:"", tel:"", mail:"", horaires:"", site:"https://www.france-services.gouv.fr"} },
     { id:"point-justice", nom:"Point-justice", type:"Accès au droit",
       resume:"Information juridique gratuite : droit du travail, famille, logement, dettes.",
@@ -1683,7 +1683,7 @@ const ANNUAIRES = {
   'administratif/france-services': { liste: FS, titre: 'Trouver un espace France Services', label: 'Commune',
     intro: n => `${n} espaces recensés en Haute-Vienne. Choisissez une commune pour afficher sa fiche.`,
     placeholder: 'Choisir un espace France Services…', prefixe: 'France Services',
-    source: 'Source : annuaire de l’administration (service-public.gouv.fr). Horaires susceptibles d’évoluer : en cas de doute, appelez avant de vous déplacer.' },
+    source: 'Sources : annuaire de l’administration (service-public.gouv.fr) et annuaire France Services de pour-les-personnes-agees.gouv.fr (27 espaces, vérifié le 21/12/2026). Horaires susceptibles d’évoluer : en cas de doute, appelez avant de vous déplacer.' },
   'administratif/maisons-departement': { liste: MDD, titre: 'Trouver une Maison du Département', label: 'Maison du Département',
     intro: n => `${n} Maisons du Département en Haute-Vienne. Choisissez-en une pour afficher sa fiche.`,
     placeholder: 'Choisir une Maison du Département…', prefixe: 'Maison du Département',
@@ -1693,6 +1693,7 @@ const ANNUAIRES = {
     placeholder: 'Choisir un Relais Petite Enfance…', prefixe: '',
     source: 'Sources : annuaire des RPE de la Haute-Vienne (assistantes-maternelles.net) et sites des communes et communautés de communes, consultés le 21/12/2026. Liste non exhaustive : pour une commune absente, chercher sur monenfant.fr (CAF) ou appeler la mairie.' },
 };
+ANNUAIRES['numerique/france-services-num'] = ANNUAIRES['administratif/france-services'];
 function renderFiche(f, s){
   const cc = (f.cats||[]).find(x => x.nom === s.cat);
   const sb = cc && cc.subs ? subsOf(cc, s)[0] : null;
