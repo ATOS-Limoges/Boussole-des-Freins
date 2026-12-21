@@ -1454,7 +1454,9 @@ function route(){
   window.scrollTo(0,0);
 }
 
+let navItems = null;
 function setNav(items){
+  navItems = items;
   nav.hidden = !items;
   if (!items) return;
   crumbs.innerHTML = items.map((it,i) => i === items.length-1
@@ -1916,6 +1918,8 @@ if (topHome) topHome.addEventListener('click', () => go(''));
 document.getElementById('back').addEventListener('click', () => {
   const current = location.hash.replace(/^#/, '');
   if (!current) { go(''); return; }
+  // Remonter d'un seul cran : l'avant-dernier élément du fil d'Ariane
+  if (navItems && navItems.length >= 2) { go(navItems[navItems.length - 2].h); return; }
   const [path, detail] = current.split('.');
   if (detail) { go(path); return; }
   const parts = path.split('~');
