@@ -1389,10 +1389,11 @@ const FREINS = [
       contact:{structure:"La Boutique Club Emploi", adresse:"Hall de la CCI, 16 place Jourdan, 87000 Limoges", tel:"05 55 45 15 90", mail:"bce@limoges.cci.fr", horaires:"", site:"https://www.clubemploi87.com/le-club-emploi/"} },
     { id:"erip", nom:"ERIP : espaces régionaux d'information de proximité", type:"Information", cat:"Dispositifs d'aide à l'emploi",
       resume:"Premier niveau d'information gratuit sur les métiers, la formation, l'emploi, la VAE et la création d'entreprise.",
-      presentation:"Les ERIP, soutenus par la Région Nouvelle-Aquitaine, apportent un premier niveau de conseil en évolution professionnelle, pour tous les publics. La Mission locale rurale porte trois ERIP sur les bassins ruraux, dont Bellac et Saint-Junien ; la Mission locale de Limoges Métropole porte celui de Limoges.",
+      presentation:"Les ERIP, soutenus par la Région Nouvelle-Aquitaine, apportent un premier niveau de conseil en évolution professionnelle, pour tous les publics. Quatre ERIP couvrent la Haute-Vienne : Limoges (Mission locale de Limoges Métropole), et Haut Limousin à Bellac, Saint-Junien et Sud Haute-Vienne à Saint-Yrieix-la-Perche (Mission locale rurale).",
       propose:["Information sur les métiers, les formations et l'emploi", "Premiers conseils création ou reprise d'entreprise, VAE, dispositifs régionaux", "Ateliers, informations collectives, visites et forums"],
       eligibilite:["Tout public : scolaires, étudiants, demandeurs d'emploi de tous âges, salariés"],
-      acces:"En libre accès et gratuit. Limoges : 31 avenue Baudin (05 55 10 01 00, erip.limoges@mlagglo-limoges.org). Bellac, ERIP Haut Limousin : 12 place du Palais (eriphautlimousin@mlr87.fr). Saint-Junien : rue d'Arsonval (eripstjunien@mlr87.fr). Sources : fiches DORA (21/12/2026).",
+      acces:"En libre accès et gratuit. Choisissez l'ERIP de votre secteur dans la liste pour afficher ses coordonnées.",
+      lieuxTitre:"Les 4 ERIP de Haute-Vienne", lieux:[{"id": "limoges", "name": "ERIP de Limoges", "address": "Mission locale de Limoges Métropole, 31 avenue Baudin (rez-de-chaussée haut), 87000 Limoges", "phone": "05 55 10 01 00", "mail": "erip.limoges@mlagglo-limoges.org", "hours": "", "info": "Porté par la Mission locale de Limoges Métropole. Zone : Limoges Métropole.", "source": "Fiche DORA « ERIP Limoges » (consultée le 21/12/2026)."}, {"id": "haut-limousin", "name": "ERIP Haut Limousin (Bellac)", "address": "12 place du Palais, 87300 Bellac", "phone": "", "mail": "eriphautlimousin@mlr87.fr", "hours": "", "info": "Porté par la Mission locale rurale de la Haute-Vienne. Zone : communauté de communes Haut-Limousin en Marche. Pas de téléphone propre publié : antenne Mission locale de Bellac au 05 55 68 87 54.", "source": "Fiche DORA « ERIP Haut Limousin » (consultée le 21/12/2026)."}, {"id": "saint-junien", "name": "ERIP de Saint-Junien", "address": "Centre Martial-Pascaud, rue d’Arsonval, 87200 Saint-Junien", "phone": "", "mail": "eripstjunien@mlr87.fr", "hours": "", "info": "Porté par la Mission locale rurale de la Haute-Vienne. Zone : communauté de communes Porte Océane du Limousin. Pas de téléphone propre publié : antenne Mission locale de Saint-Junien au 05 55 02 05 71.", "source": "Fiche DORA « ERIP Saint-Junien » (consultée le 21/12/2026)."}, {"id": "sud-haute-vienne", "name": "ERIP Sud Haute-Vienne (Saint-Yrieix-la-Perche)", "address": "Saint-Yrieix-la-Perche (à confirmer : antenne de la Mission locale rurale, rue du 8-Mai-1945, 87500 Saint-Yrieix-la-Perche)", "phone": "07 82 14 01 42", "mail": "eripsudhautevienne@mlr87.fr", "hours": "", "info": "Porté par la Mission locale rurale de la Haute-Vienne. Ateliers organisés notamment à Saint-Yrieix-la-Perche et Ladignac-le-Long. Téléphone de la conseillère ERIP publié dans les annonces des ateliers.", "source": "Annonces d’ateliers de l’ERIP Sud Haute-Vienne (Talents d’ici, IntraMuros, 2024-2026)."}],
       contact:{structure:"ERIP Limoges (Mission locale de Limoges Métropole)", adresse:"31 avenue Baudin, 87000 Limoges", tel:"05 55 10 01 00", mail:"erip.limoges@mlagglo-limoges.org", horaires:"", site:"https://dora.inclusion.gouv.fr/services/mission-locale-inser-tgrx-erip-limoges"} },
     { id:"cidff-emploi", nom:"CIDFF du Limousin : service emploi", type:"Accompagnement", cat:"Dispositifs d'aide à l'emploi",
       resume:"Accompagnement individuel des femmes vers l'emploi ou la formation.",
@@ -1749,6 +1750,39 @@ function renderFiche(f, s){
         box.hidden = true; box.innerHTML = ''; sel.value = ''; sel.focus();
       });
     });
+    return;
+  }
+  if (s.lieux && s.lieux.length) {
+    const lieux = s.lieux;
+    const cards = lieux.map(a => `<button type="button" class="ft-agency-card" data-lieu="${esc(a.id)}" aria-expanded="false"><span class="ft-agency-pin">⌖</span><span class="ft-agency-name">${esc(a.name)}</span><span class="ft-agency-meta">Adresse, téléphone et courriel</span><span class="ft-agency-arrow">›</span></button>`).join('');
+    app.innerHTML = `<div class="view" style="--c:${kc}">
+      <div class="fh"><span class="pill">${esc(f.nom)}</span><span class="tag">${esc(s.type)}</span><h1>${mark(f.id,kc)}${esc(s.nom)}</h1></div>
+      <div class="fiche"><article class="panel">
+        <section><h2>📖 Présentation du dispositif</h2><p>${val(s.presentation)}</p></section>
+        <section><h2>🧰 Ce qui est proposé</h2>${list(s.propose)}</section>
+        <section><h2>✅ Conditions d’éligibilité</h2>${list(s.eligibilite)}</section>
+        <section><h2>🧭 Comment y accéder</h2><p>${val(s.acces)}</p></section>
+      </article><aside class="panel ft-directory"><h2>${esc(s.lieuxTitre || 'Lieux d’accueil en Haute-Vienne')}</h2><p class="muted">Cliquez sur un lieu pour consulter ses coordonnées.</p><div class="ft-agency-grid">${cards}</div><div id="lieu-detail" class="ft-agency-editor" hidden aria-live="polite"></div></aside></div></div>`;
+    const box = document.getElementById('lieu-detail');
+    app.querySelectorAll('[data-lieu]').forEach(btn => btn.addEventListener('click', () => {
+      const a = lieux.find(x => x.id === btn.dataset.lieu);
+      app.querySelectorAll('[data-lieu]').forEach(b => b.setAttribute('aria-expanded', String(b === btn)));
+      const tel = a.phone ? `<a href="tel:${a.phone.replace(/\s/g,'')}">${esc(a.phone)}</a>` : 'Non publié';
+      const mail = a.mail ? `<a href="mailto:${esc(a.mail)}">${esc(a.mail)}</a>` : '—';
+      box.hidden = false;
+      box.innerHTML = `<h3>${esc(a.name)}</h3>
+        <dl class="ft-agency-details">
+          <div><dt>Adresse</dt><dd>${esc(a.address)}</dd></div>
+          <div><dt>Téléphone</dt><dd>${tel}</dd></div>
+          <div><dt>Courriel</dt><dd>${mail}</dd></div>
+          ${a.hours ? `<div><dt>Horaires d’accueil</dt><dd>${esc(a.hours)}</dd></div>` : ''}
+          ${a.info ? `<div><dt>À savoir</dt><dd>${esc(a.info)}</dd></div>` : ''}
+          <div><dt>Source</dt><dd>${esc(a.source)}</dd></div>
+        </dl>
+        <button type="button" class="secondary-btn" id="lieu-close">Fermer la fiche</button>`;
+      box.scrollIntoView({behavior:'smooth',block:'nearest'});
+      document.getElementById('lieu-close').addEventListener('click', () => { box.hidden = true; btn.setAttribute('aria-expanded','false'); });
+    }));
     return;
   }
   const MLS = {};
